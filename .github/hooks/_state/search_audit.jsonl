@@ -50,3 +50,19 @@
   "event": "session_end",
   "reason": "complete"
 }
+{
+  "timestamp": "2026-09-03T07:50:16Z",
+  "event": "prompt_submitted",
+  "intent": "exploration",
+  "complexity": "moderate"
+}
+{
+  "timestamp": "2026-09-03T07:50:16Z",
+  "source": "resume",
+  "event": "session_start"
+}
+{
+  "timestamp": "2026-09-03T07:51:37Z",
+  "event": "session_end",
+  "reason": "complete"
+}
