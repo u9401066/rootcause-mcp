@@ -34,3 +34,19 @@
 {"complexity":"simple","timestamp":"2026-08-14T20:32:15Z","event":"prompt_submitted","intent":"unknown"}
 {"complexity":"simple","timestamp":"2026-08-14T21:06:56Z","event":"prompt_submitted","intent":"unknown"}
 {"complexity":"simple","timestamp":"2026-08-14T21:44:23Z","event":"prompt_submitted","intent":"unknown"}
+{
+  "timestamp": "2026-09-03T06:50:39Z",
+  "event": "prompt_submitted",
+  "intent": "exploration",
+  "complexity": "moderate"
+}
+{
+  "timestamp": "2026-09-03T06:50:39Z",
+  "source": "new",
+  "event": "session_start"
+}
+{
+  "timestamp": "2026-09-03T06:51:59Z",
+  "event": "session_end",
+  "reason": "complete"
+}
