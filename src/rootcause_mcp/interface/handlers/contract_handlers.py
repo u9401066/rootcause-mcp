@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import ValidationError
 
+from rootcause_mcp.domain.entities.reasoning_step import ReasoningChain
 from rootcause_mcp.domain.services.final_report_conformance import (
     evaluate_final_report_conformance,
     hard_failures,
@@ -165,18 +166,10 @@ class ContractHandlers:
         )
 
         # Calculate reasoning metrics
-        chain_metrics = (
-            orch.reasoning_chain.get_quality_metrics()
-            if orch
-            else {
-                "total_steps": 0,
-                "avg_confidence": None,
-                "hypothesis_coverage": 0.0,
-                "evidence_coverage": 0.0,
-            }
-        )
+        chain = orch.reasoning_chain if orch else ReasoningChain(session_id=session_id)
+        chain_metrics = chain.get_quality_metrics()
         thinking_steps = list(orch.thinking_chain.steps) if orch else []
-        reasoning_steps = list(orch.reasoning_chain.steps) if orch else []
+        reasoning_steps = list(chain.steps)
         reasoning_metrics = ReasoningQualityMetrics(
             total_steps=chain_metrics["total_steps"],
             avg_confidence=chain_metrics["avg_confidence"],

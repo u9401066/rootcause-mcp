@@ -89,3 +89,11 @@ Use literature tools only when the user requests evidence lookup or when a quant
 - Keep library persistence, collection selection, and duplicate inspection in Zotero Keeper.
 - Ask before importing anything into Zotero, confirm the target collection, and check duplicates first.
 - Literature supports a claim; it never replaces case-specific source provenance or qualified clinical review.
+
+## 專案分工與開發準則
+
+先讀[分工與相依原則](docs/responsibilities.md)。
+
+- 外部計算需保留輸入對應、量表版本、適用性與來源。禁止把分數、模擬或證明當作新的獨立病人觀察、校準用文獻或已確認的病因。
+- 不替外部工具增加跨庫讀取權限。沿用既有 manifest、報告 schema、來源審查、人工覆核和 PHI 規則。
+- 變更 SDK 後用鎖檔安裝全部 extras，重跑工具探索、案例重播、報告與型別檢查。不要因數值套件相依衝突而移除 causal 選配功能。

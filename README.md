@@ -1,9 +1,11 @@
 # RootCause MCP
 
+[Project responsibilities and dependencies (繁體中文)](docs/responsibilities.md)
+
 > Medical reasoning, differential diagnosis, and clinical RCA harness for any MCP-compatible AI agent.
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
-[![MCP SDK 2.0](https://img.shields.io/badge/MCP_SDK-2.0-green.svg)](https://modelcontextprotocol.io/)
+[![MCP SDK 2.3](https://img.shields.io/badge/MCP_SDK-2.3-green.svg)](https://modelcontextprotocol.io/)
 [![Tools](https://img.shields.io/badge/MCP_tools-46_discrete_%2F_8_condensed-purple.svg)](#tool-catalog)
 [![Status](https://img.shields.io/badge/status-engineering_alpha-orange.svg)](#mvp-status)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -85,7 +87,7 @@ code while leaving clinical judgment with the Agent.
 | Work | Agent-only workflow | RootCause MCP assistance |
 | --- | --- | --- |
 | Tool context | Load all schemas | `clinical` / `rca` profiles expose only the relevant surface |
-| Tool results | Re-read duplicate text and JSON | Complete SDK 2.0 `structuredContent` plus a compact text fallback |
+| Tool results | Re-read duplicate text and JSON | Complete SDK 2.3 `structuredContent` plus a compact text fallback |
 | Quantitative evidence links | Recalculate and narrate | Compatibility arithmetic only for source-calibrated direct LR; otherwise a neutral qualitative link |
 | Case continuity | Re-inject earlier conversation | Persisted aggregate and restart rehydration |
 | Report assembly | Rewrite DDx, evidence, gaps, metrics, and graphs | Deterministic `brief` / `standard` / `full` Markdown artifact |
@@ -168,7 +170,7 @@ management, treatment/rescue instructions, or patient-specific dosing.
 
 ```mermaid
 graph TB
-    A[General-purpose AI Agent] -->|MCP SDK 2.0| T[8 facade or 25 / 24 / 46 discrete tools]
+    A[General-purpose AI Agent] -->|MCP SDK 2.3| T[8 facade or 25 / 24 / 46 discrete tools]
     D[Clinical documents] --> A
 
     subgraph Harness
@@ -204,7 +206,7 @@ Interface -> Application -> Domain <- Infrastructure
 
 ## What Is Persisted
 
-The SDK 2.0 server persists the medical reasoning aggregate in SQLite:
+The SDK 2.3 server persists the medical reasoning aggregate in SQLite:
 
 - Structured Evidence and source metadata
 - Differential-diagnosis hypotheses and Bayesian update history
@@ -295,7 +297,7 @@ inputs, never real clinical records or PHI.
 # Install the locked environment
 uv sync --locked --all-extras
 
-# Run the MCP SDK 2.0 stdio server
+# Run the MCP SDK 2.3 stdio server
 uv run --locked rootcause-mcp
 ```
 
@@ -440,9 +442,9 @@ language; JSON and FHIR data are not translated.
 
 See [Agent Integration Guide](docs/agent_integration_guide.md) for payload examples.
 
-## MCP SDK 2.0 Advanced Features
+## MCP SDK 2.3 Advanced Features
 
-RootCause MCP leverages the full spectrum of MCP SDK 2.0 primitives to deliver maximum agent ergonomics:
+RootCause MCP leverages the full spectrum of MCP SDK 2.3 primitives to deliver maximum agent ergonomics:
 
 ### 1. 🧰 Tool Condensation (8 Unified Facade Tools)
 
@@ -561,7 +563,7 @@ src/rootcause_mcp/
 ├── application/     # Case aggregate, orchestration, progress guidance
 ├── infrastructure/  # SQLModel repositories and safe export paths
 ├── interface/       # MCP tool schemas and handlers
-└── server_v2.py     # Sole MCP SDK 2.0 entry point
+└── server_v2.py     # Sole MCP SDK 2.3 entry point
 ```
 
 ## Documentation

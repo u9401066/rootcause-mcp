@@ -1,9 +1,11 @@
 # RootCause MCP
 
+[專案分工與相依原則](docs/responsibilities.md)
+
 > 讓任何相容 MCP 的通用 AI Agent 執行醫學推理、鑑別診斷與臨床根因分析的 Harness。
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
-[![MCP SDK 2.0](https://img.shields.io/badge/MCP_SDK-2.0-green.svg)](https://modelcontextprotocol.io/)
+[![MCP SDK 2.3](https://img.shields.io/badge/MCP_SDK-2.3-green.svg)](https://modelcontextprotocol.io/)
 [![Tools](https://img.shields.io/badge/MCP_tools-46_discrete_%2F_8_condensed-purple.svg)](#工具目錄)
 [![Status](https://img.shields.io/badge/status-engineering_alpha-orange.svg)](#mvp-狀態)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
@@ -77,7 +79,7 @@ context 來載入 tool schemas、重述既有事實、排版、計算機率、�
 | 工作 | 只有 Agent | RootCause MCP 自動化 |
 | --- | --- | --- |
 | Tool context | 載入所有 schemas | `clinical` / `rca` profiles 只曝光相關工具 |
-| Tool results | 重讀重複的 text 與 JSON | 完整 SDK 2.0 `structuredContent` 加精簡 text fallback |
+| Tool results | 重讀重複的 text 與 JSON | 完整 SDK 2.3 `structuredContent` 加精簡 text fallback |
 | 定量證據連結 | 重算並重新敘述 | 只對 source-calibrated direct LR 做 compatibility arithmetic；否則保留 neutral qualitative link |
 | 個案延續 | 重新注入先前對話 | aggregate 持久化與重啟還原 |
 | 報告組裝 | 重寫 DD、證據、缺口、指標與圖 | deterministic `brief` / `standard` / `full` Markdown |
@@ -152,7 +154,7 @@ management、treatment/rescue instruction 或 patient-specific dose。
 
 ```mermaid
 graph TB
-    A[通用 AI Agent] -->|MCP SDK 2.0| T[8 Facade 或 25 / 24 / 46 個離散工具]
+    A[通用 AI Agent] -->|MCP SDK 2.3| T[8 Facade 或 25 / 24 / 46 個離散工具]
     D[臨床文件] --> A
 
     subgraph Harness
@@ -188,7 +190,7 @@ Interface -> Application -> Domain <- Infrastructure
 
 ## 持久化範圍
 
-SDK 2.0 Server 會將醫學推理 Aggregate 寫入 SQLite：
+SDK 2.3 Server 會將醫學推理 Aggregate 寫入 SQLite：
 
 - 結構化 Evidence、字面引文與來源 metadata
 - 鑑別診斷 Hypothesis 與 Bayesian update history
@@ -276,7 +278,7 @@ PHI。
 # 安裝 lockfile 定義的環境
 uv sync --locked --all-extras
 
-# 啟動 MCP SDK 2.0 stdio server
+# 啟動 MCP SDK 2.3 stdio server
 uv run --locked rootcause-mcp
 ```
 
@@ -417,9 +419,9 @@ test。Custom template 保留自身語言；JSON 與 FHIR data 不翻譯。
 
 完整 payload 範例請見 [Agent 整合指南](docs/agent_integration_guide.md)。
 
-## MCP SDK 2.0 進階功能
+## MCP SDK 2.3 進階功能
 
-RootCause MCP 深度整合 MCP SDK 2.0 完整原生功能，提供極致的 Agent 體驗：
+RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agent 體驗：
 
 ### 1. 🧰 工具濃縮與 Facade 架構 (8 Unified Facade Tools)
 
@@ -535,7 +537,7 @@ src/rootcause_mcp/
 ├── application/     # Case Aggregate、Orchestrator、進度引導
 ├── infrastructure/  # SQLModel Repository、安全匯出路徑
 ├── interface/       # MCP Tool Schema、Handler、以及 Presenters
-└── server_v2.py     # 唯一 MCP SDK 2.0 入口
+└── server_v2.py     # 唯一 MCP SDK 2.3 入口
 ```
 
 ## 文件

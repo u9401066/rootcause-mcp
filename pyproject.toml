@@ -25,8 +25,8 @@ classifiers = [
 ]
 
 dependencies = [
-    # MCP Framework (SDK 2.0 - no 1.x compatibility)
-    "mcp[cli]>=2.0.0",
+    # MCP Framework (SDK 2.x)
+    "mcp[cli]>=2.3.0,<3",
     # Security floors for MCP/CLI transitive dependencies
     "click>=8.3.3",
     "cryptography>=50.0.0",
@@ -74,8 +74,8 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=4.0",
     "pytest-asyncio>=0.23",
-    "ruff>=0.5.0",
-    "mypy>=1.10",
+    "ruff>=0.14.14,<0.15",
+    "mypy>=2.4.1,<3",
     "bandit>=1.7",
     "pre-commit>=3.7",
 ]
@@ -178,6 +178,7 @@ disallow_untyped_defs = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "fixture-scope"
 addopts = [
     "-ra",
     "-q",
