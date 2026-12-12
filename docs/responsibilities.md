@@ -4,6 +4,15 @@
 
 例如同一組觀察已用於計算量表，該分數不能再當獨立來源加權。量表分數不能直接填入 LR。非中性的 LR 需要病人證據與另列且已驗證的校準文獻。新來源出現時保留原始 manifest，依 [AGENTS.md](../AGENTS.md) 的替代 session 規則重播。數學證明、模擬預測和外部報告均不能越過指定審查者的最終覆核。
 
+## 貝氏更新的可重用證明與缺口
+
+[Hypothesis.bayesian_update](../src/rootcause_mcp/domain/entities/hypothesis.py#L482) 接收已選定方向、有限且在 (0, 100] 內的 LR。對反證使用小於 1 的 LR 一次。合成例中先驗 1/5、LR 為 1/4，先驗勝算 1/4 變成 1/16，後驗為 1/17。再次取倒數會錯算成 1/2。
+
+* [odds_postProb 與 postProb_eq_oddsToProb](https://github.com/takashi-ogawa-md/diagnostic-tests-lean/blob/5a2b7c44af8c7f6a8a225870b996863957b6ce2a/DiagTest/Basic.lean#L160) 的實數前提是 0 ≤ π < 1、a ≥ 0、b > 0。令 π 為當前機率，a、b 為同一事件在有病與無病條件下的機率，套用 LR = a/b。π = 1 的程式分支、方向檢查、接近中性的容許值與浮點誤差須另驗。
+* [odds_bothPos_of_indep](https://github.com/takashi-ogawa-md/diagnostic-tests-lean/blob/5a2b7c44af8c7f6a8a225870b996863957b6ce2a/DiagTest/Sequential.lean#L188) 要求兩個二元檢查在有病與無病兩層各自共變異數為零，且兩個假陽性機率皆正。無法確認時保留相依性缺口，查聯合 LR 或條件 LR，避免把量表和其原始欄位重複加權。
+
+以上是固定版本的上游原始碼對照，未在本庫編譯。其結論不提供個案校準、獨立性或因果證據。測例見 [領域測試](../tests/test_medical_domain.py)。
+
 ## 相依與驗收
 
 執行 `uv sync --locked --all-extras --all-groups`。以 `uv run --no-sync` 依序執行 `ruff check .`、`ruff format --check .`、`mypy src` 和 `pytest`。一般使用者無須安裝 causal extra。
