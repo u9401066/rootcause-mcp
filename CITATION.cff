@@ -4,6 +4,11 @@ title: "RootCause"
 message: "Please cite this software with its exact Git commit and cite the original publications and datasets used."
 authors:
   - name: "RCA Team"
+contact:
+  - family-names: "Gau"
+    given-names: "TZ Ping"
+    email: "u9401066@gap.kmu.edu.tw"
+    orcid: "https://orcid.org/0000-0001-9331-505X"
 repository-code: "https://github.com/u9401066/rootcause-mcp"
 license: Apache-2.0
 abstract: "RootCause helps agents organize clinical evidence, competing explanations and causal reviews with provenance, uncertainty and human oversight via MCP."
