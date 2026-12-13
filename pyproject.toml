@@ -1,8 +1,5 @@
 [build-system]
-# Pin the backend so isolated builds remain compatible with the Twine version
-# used by release CI. Hatchling 1.32 emits Core Metadata 2.5, which Twine 6.2
-# does not yet validate.
-requires = ["hatchling==1.31.0"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
 [project]
@@ -11,7 +8,7 @@ version = "2.0.0a3"
 description = "Evidence-grounded clinical reasoning ledger and conservative medical RCA MCP harness"
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 authors = [
     { name = "RCA Team" }
 ]
@@ -20,33 +17,33 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Healthcare Industry",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
 ]
 
 dependencies = [
     # MCP Framework (SDK 2.x)
-    "mcp[cli]>=2.3.0,<3",
+    "mcp[cli]==2.3.0",
     # Security floors for MCP/CLI transitive dependencies
-    "click>=8.3.3",
-    "cryptography>=50.0.0",
-    "pygments>=2.20.0",
-    "pyjwt>=2.13.0",
-    "python-multipart>=0.0.31",
-    "starlette>=1.3.1",
+    "click==8.5.1",
+    "cryptography==51.0.1",
+    "pygments==2.21.0",
+    "pyjwt==2.15.1",
+    "python-multipart==0.0.34",
+    "starlette==1.10.0",
     # Data & Validation
-    "pydantic>=2.0",
-    "pydantic-settings>=2.14.2",
-    "jsonschema>=4.26.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "jsonschema==4.26.0",
     # Persistence
-    "sqlmodel>=0.0.22",
-    "aiosqlite>=0.20.0",
+    "sqlmodel==0.0.50",
+    "aiosqlite==0.22.1",
     # Graph Analysis
-    "networkx>=3.0",
+    "networkx==3.7",
     # Utilities
-    "structlog>=24.0",
-    "python-dotenv>=1.2.2",
-    "pyyaml>=6.0.3",
+    "structlog==26.1.0",
+    "python-dotenv==1.2.4",
+    "pyyaml==6.0.4",
 ]
 
 [project.optional-dependencies]
@@ -58,10 +55,10 @@ dependencies = [
 causal = [
     # DoWhy 0.14 ships GCM in the base distribution and no longer declares a
     # separate `gcm` extra. Keeping the obsolete extra makes uv emit a warning.
-    "dowhy>=0.14",
-    "causal-learn>=0.1.3",
-    "numpy>=1.26",
-    "pandas>=2.0",
+    "dowhy==0.14",
+    "causal-learn==0.1.4.8",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
 ]
 
 # Full installation
@@ -71,13 +68,13 @@ full = [
 
 # Development dependencies
 dev = [
-    "pytest>=8.0",
-    "pytest-cov>=4.0",
-    "pytest-asyncio>=0.23",
-    "ruff>=0.14.14,<0.15",
-    "mypy>=2.4.1,<3",
-    "bandit>=1.7",
-    "pre-commit>=3.7",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.7",
+    "mypy==2.4.1",
+    "bandit==1.9.4",
+    "pre-commit==4.7.0",
 ]
 
 [project.scripts]
@@ -108,7 +105,7 @@ exclude = [
 ]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py313"
 line-length = 88
 src = ["src", "tests"]
 
@@ -156,7 +153,7 @@ ignore = [
 known-first-party = ["rootcause_mcp"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.13"
 strict = true
 warn_return_any = true
 warn_unused_configs = true
@@ -214,6 +211,6 @@ skips = ["B101"]  # assert used in tests
 
 [dependency-groups]
 dev = [
-    "types-pyyaml>=6.0.12.20260724",
-    "vulture>=2.16",
+    "types-pyyaml==6.0.12.20261206",
+    "vulture==2.16",
 ]

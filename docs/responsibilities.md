@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。只跑本機 pre-commit 必要選測，停用 CI、全量測試與 pre-push。
+
 # RootCause MCP 的臨床證據責任
 
 臨床證據、競爭假說與保守因果審查由本庫負責。維護者以 `clinical://contracts/case-input-manifest` 及 `clinical://contracts/case-analysis-report` 為契約。從既有服務取得的衍生數據先檢查出處、時間窗、適用族群與重複計數風險。
@@ -15,10 +17,7 @@
 
 ## 相依與驗收
 
-執行 `uv sync --locked --all-extras --all-groups`。以 `uv run --no-sync` 依序執行 `ruff check .`、`ruff format --check .`、`mypy src` 和 `pytest`。一般使用者無須安裝 causal extra。
-
-- 本次鎖定 MCP 2.3.0、Starlette 1.10.0、Pydantic 2.14.4、pytest 9.2.0 和 mypy 2.4.1。保留 Ruff 0.14.14，另案處理新版對字串列舉和公開方法參數的檢查，以免改變序列化及呼叫方式。
-- Python 3.12 的 DoWhy 0.14 要求 SciPy ≤ 1.15.3，該版又要求 NumPy < 2.5。選配分析環境鎖定 SciPy 1.15.3、NumPy 2.4.6。Python 3.13 有不同的相依條件，依 `uv.lock` 的平台標記安裝。請勿直接複製推導環境的鎖檔。
+使用 Python 3.13 以上，執行 `uv sync --locked --extra dev`。需要因果分析套件時加上 `--extra causal`。DoWhy 0.14 在 Python 3.12 限制 SciPy 版本。提高 Python 下限後可與其他專案共用 NumPy 2.5.5、SciPy 1.18.1。MCP 2.3.0、Pydantic 2.14.4、Ruff 0.17.7 和 pytest 9.2.0 依鎖檔安裝。
 
 ## 先判斷要回答的問題
 

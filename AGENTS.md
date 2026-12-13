@@ -1,5 +1,12 @@
 # RootCause MCP Clinical Reasoning Harness
 
+## 開發與提交規則
+
+- 早期開發直接改寫，移除被取代的 API、別名及舊版分支。同步更新呼叫端、測例、契約與文件。保留可稽核的歷史結果、來源與資料版本，禁止默默改寫凍結紀錄。
+- 只執行本機 pre-commit。依暫存變更選必要的檔案或具名測例，限制輸出。不得執行全量測試、全庫檢查、基準、pre-push 測試或 GitHub Actions（含排程及手動觸發）。若其他文件、範例或工具預設值有衝突，以此規則為準。
+- 初次設定執行 `git config core.hooksPath .githooks`。提交前先暫存，使用 `git hook run pre-commit` 或由 git commit 自動執行。報告選測範圍，不將局部通過宣稱為全庫驗證。
+- 升級時比對穩定版與共用套件鎖檔，依專案獨立安裝。禁止跳過相依解析或強制覆寫不相容的版本。
+
 These are the workspace instructions for agents developing or using RootCause MCP to turn multiple de-identified clinical records into an evidence-grounded differential diagnosis and medical root-cause analysis.
 
 ## Goal
@@ -77,7 +84,7 @@ RootCause MCP currently consumes structured evidence one item at a time; it does
 - Preserve unrelated user and concurrent-agent changes in the working tree.
 - Treat `.codex/skills`, `.cline/skills`, `.claude/skills`, `AGENTS.md`, and `.github/copilot-instructions.md` as bundled harness assets.
 - Validate the canonical skill with the skill-creator `quick_validate.py`, then verify the three mirrored files by hash/diff.
-- Use `uv run pytest`, `uv run ruff check .`, and `uv run mypy src --ignore-missing-imports` for proportional Python verification.
+- Use the staged pre-commit hook for focused checks only.
 - Keep runtime code, report contracts, and packaging out of a harness-only change unless the user expands scope.
 
 ## Optional PubMed and Zotero handoff

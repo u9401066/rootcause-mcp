@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。只跑本機 pre-commit 必要選測，停用 CI、全量測試與 pre-push。
+
 # Copilot 自定義指令
 
 此文件為 VS Code GitHub Copilot 及 Claude Code 提供專案上下文與操作規範。

@@ -4,7 +4,7 @@
 
 > Medical reasoning, differential diagnosis, and clinical RCA harness for any MCP-compatible AI agent.
 
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/)
 [![MCP SDK 2.3](https://img.shields.io/badge/MCP_SDK-2.3-green.svg)](https://modelcontextprotocol.io/)
 [![Tools](https://img.shields.io/badge/MCP_tools-46_discrete_%2F_8_condensed-purple.svg)](#tool-catalog)
 [![Status](https://img.shields.io/badge/status-engineering_alpha-orange.svg)](#mvp-status)
@@ -96,8 +96,7 @@ code while leaving clinical judgment with the Agent.
 ![Token-efficient medical reasoning](docs/architecture/token_efficient_reasoning.svg)
 
 Tokenizer-independent regression fixtures compare tool-profile schema bytes,
-duplicated text fallbacks, and deterministic report generation. Use the current CI
-artifacts as the source of truth because schema changes alter those measurements.
+duplicated text fallbacks, and deterministic report generation. Record the local revision when measuring schema size.
 These byte proxies are not promises about a specific model tokenizer. The Agent
 still must read the source extracts, generate clinically plausible hypotheses,
 choose defensible evidence relationships, and review the final artifact. A non-neutral
@@ -533,27 +532,9 @@ The server automatically supplies system-level meta-instructions during the MCP 
 | Evidence Graph | CONTRACT JSON `nodes` / `edges` | Embedded Mermaid support/contradiction graph |
 | Event Timeline | JSON `events` / Markdown table | Mermaid `timeline` with clinical phases & timestamps |
 
-## Quality Gates
+## Local verification
 
-The repository and CI define these engineering gates:
-
-```powershell
-uv run pytest -W error::ResourceWarning
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy src --ignore-missing-imports
-uv run bandit -c pyproject.toml -r src --severity-level low --confidence-level medium
-uv run vulture src tests --min-confidence 80
-uv export --frozen --no-dev --no-emit-project --no-hashes --quiet --output-file requirements-audit.txt
-uvx --from "pip-audit==2.9.0" pip-audit --strict --requirement requirements-audit.txt
-uv build
-uvx --from "twine==6.2.0" twine check dist/*
-```
-
-Use the current CI run and release artifacts as the source of truth for test counts,
-coverage, security findings, and packaging results. These engineering gates validate
-software behavior; they do not establish Agent clinical performance or clinical
-validity.
+Use Python 3.13 or newer. Run `uv sync --locked --extra dev` and `git config core.hooksPath .githooks`. The commit hook selects local tests from staged paths. GitHub Actions and full-suite runs are disabled. See [AGENTS.md](AGENTS.md) for the current development policy.
 
 ## Project Layout
 
