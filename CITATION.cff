@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+type: software
+title: "RootCause"
+message: "Please cite this software with its exact Git commit and cite the original publications and datasets used."
+authors:
+  - name: "RCA Team"
+repository-code: "https://github.com/u9401066/rootcause-mcp"
+license: Apache-2.0
+abstract: "RootCause helps agents organize clinical evidence, competing explanations and causal reviews with provenance, uncertainty and human oversight via MCP."
+version: "2.0.0a3"

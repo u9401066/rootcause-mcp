@@ -104,3 +104,8 @@ Use literature tools only when the user requests evidence lookup or when a quant
 - 外部計算需保留輸入對應、量表版本、適用性與來源。禁止把分數、模擬或證明當作新的獨立病人觀察、校準用文獻或已確認的病因。
 - 不替外部工具增加跨庫讀取權限。沿用既有 manifest、報告 schema、來源審查、人工覆核和 PHI 規則。
 - 變更 SDK 後用鎖檔安裝全部 extras，重跑工具探索、案例重播、報告與型別檢查。不要因數值套件相依衝突而移除 causal 選配功能。
+
+## 引用與來源
+
+- 名稱、作者、授權或套件版本改動時同步 CITATION.cff、CITATION.bib 和 CITING.md。引用時記錄實際使用的完整 Git SHA。DOI、ORCID 只填已確認的識別碼。
+- 新增研究結果要分別記錄軟體、文獻或資料、數學前提與驗證範圍。保留第三方授權，不公開病例、受限資料或私人相依清單。
