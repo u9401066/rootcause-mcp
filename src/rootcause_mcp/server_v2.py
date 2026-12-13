@@ -659,8 +659,9 @@ def _argument_matches_type(value: Any, expected: str) -> bool:
         "string": lambda: isinstance(value, str),
         "boolean": lambda: isinstance(value, bool),
         "integer": lambda: isinstance(value, int) and not isinstance(value, bool),
-        "number": lambda: isinstance(value, int | float)
-        and not isinstance(value, bool),
+        "number": lambda: (
+            isinstance(value, int | float) and not isinstance(value, bool)
+        ),
         "array": lambda: isinstance(value, list | tuple),
         "object": lambda: isinstance(value, dict),
     }
@@ -833,7 +834,7 @@ async def on_get_prompt(
 server = Server(
     "rootcause-mcp",
     version="2.0.0a3",
-    title="RootCause MCP: Clinical Reasoning & Medical RCA Harness",
+    title="RootCause",
     description=(
         "Auditable evidence ledger, broad differential-diagnosis workflow, "
         "provenance checks, and conservative medical root-cause analysis."

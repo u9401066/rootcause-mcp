@@ -240,7 +240,7 @@ async def test_server_advanced_mcp_callbacks(
         context: Any = None
 
         # 1. Test Server Instructions & Metadata
-        assert server.title == "RootCause MCP: Clinical Reasoning & Medical RCA Harness"
+        assert server.title == "RootCause"
         assert server.instructions is not None
         assert (
             "does not reason, diagnose, or prove clinical causality"

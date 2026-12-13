@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "rootcause-mcp"
 version = "2.0.0a3"
-description = "Evidence-grounded clinical reasoning ledger and conservative medical RCA MCP harness"
+description = "RootCause helps agents organize clinical evidence, competing explanations and causal reviews with provenance, uncertainty and human oversight via MCP."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.13"

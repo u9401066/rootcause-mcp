@@ -1,10 +1,12 @@
-# RootCause MCP
+# RootCause
+
+[Agent 交接契約](agent-contract.json)
 
 [專案分工與相依原則](docs/responsibilities.md)
 
 > 讓任何相容 MCP 的通用 AI Agent 執行醫學推理、鑑別診斷與臨床根因分析的 Harness。
 
-[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/)
+[![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/)
 [![MCP SDK 2.3](https://img.shields.io/badge/MCP_SDK-2.3-green.svg)](https://modelcontextprotocol.io/)
 [![Tools](https://img.shields.io/badge/MCP_tools-46_discrete_%2F_8_condensed-purple.svg)](#工具目錄)
 [![Status](https://img.shields.io/badge/status-engineering_alpha-orange.svg)](#mvp-狀態)
@@ -508,26 +510,8 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
 | Evidence Graph | CONTRACT JSON `nodes` / `edges` | 內嵌 Mermaid 支持／反對關係圖 |
 | Event Timeline | JSON `events` / Markdown 表格 | 內嵌 Mermaid `timeline` 時序圖（臨床分期與時間標記） |
 
-## 品質閘門
-
-Repository 與 CI 定義下列 engineering gates：
-
-```powershell
-uv run pytest -W error::ResourceWarning
-uv run ruff check .
-uv run ruff format --check .
-uv run mypy src --ignore-missing-imports
-uv run bandit -c pyproject.toml -r src --severity-level low --confidence-level medium
-uv run vulture src tests --min-confidence 80
-uv export --frozen --no-dev --no-emit-project --no-hashes --quiet --output-file requirements-audit.txt
-uvx --from "pip-audit==2.9.0" pip-audit --strict --requirement requirements-audit.txt
-uv build
-uvx --from "twine==6.2.0" twine check dist/*
-```
-
-測試數、coverage、安全掃描與 packaging 結果應以當次 CI 與 release artifacts 為
-準。這些 engineering gates 驗證軟體行為，不代表 Agent 臨床表現或 clinical
-validity 已建立。
+## 本機選測
+使用 Python 3.13 以上與 `uv sync --locked --extra dev`。執行 `git config core.hooksPath .githooks`，只跑本機 pre-commit 必要選測。
 
 ## 專案結構
 

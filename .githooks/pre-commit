@@ -11,6 +11,7 @@ while read -r name; do
         *.py) python_files+=("$name") ;;
     esac
     case "$name" in
+        tests/test_sdk_advanced_features.py) tests+=("$name::test_server_advanced_mcp_callbacks") ;;
         tests/test_*.py) tests+=("$name") ;;
         src/*.py)
             match="tests/test_${name##*/}"

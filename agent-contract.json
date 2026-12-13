@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "display_name": "RootCause",
+  "description": "RootCause helps agents organize clinical evidence, competing explanations and causal reviews with provenance, uncertainty and human oversight via MCP.",
+  "repository": "https://github.com/u9401066/rootcause-mcp",
+  "default_branch": "master",
+  "runtime_peer_dependencies": [],
+  "optional_inputs": [
+    "score",
+    "derivation",
+    "theorem",
+    "simulation"
+  ],
+  "provides": {
+    "kind": "evidence_review",
+    "required_fields": [
+      "evidence_refs",
+      "time_window",
+      "alternatives",
+      "dependence_review",
+      "reviewer_status"
+    ],
+    "supports": [
+      "evidence_traceability"
+    ]
+  },
+  "handoff_fields": [
+    "kind",
+    "source_commit",
+    "input_sha256",
+    "limitations",
+    "payload"
+  ],
+  "agent_guidance": "Organize source-linked evidence for human review. Check shared inputs before weighting observations.",
+  "stop_if": [
+    "missing_provenance",
+    "incompatible_assumptions",
+    "unverified_scope",
+    "identifiable_patient_data"
+  ]
+}
