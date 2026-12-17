@@ -16,6 +16,32 @@
 
 [English](README.md) | **繁體中文**
 
+## 架構與流程
+
+**誰負責整理證據**
+
+```mermaid
+flowchart LR
+    N1["宿主代理"] --> N2["來源清單"] --> N3["證據紀錄"]
+    N3 --> N4["鑑別假說"]
+    N3 --> N5["事件原因分析"]
+    N4 --> N6["審查報告"]
+    N5 --> N6
+```
+
+**建立工作階段之後**
+
+```mermaid
+flowchart LR
+    N1["建立案件"] --> N2["登錄來源"] --> N3["檢查證據缺口"] --> N4["挑戰假說"] --> N5["人工審閱"]
+```
+
+### 操作畫面
+
+用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論。
+
+![用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論](docs/screenshots/session.png)
+
 ## 核心目標
 
 RootCause MCP 讓 Claude Code、Codex、Cline、OpenCode、OpenClaw、Z.ai Agent 等

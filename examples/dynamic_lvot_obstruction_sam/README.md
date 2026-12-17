@@ -132,3 +132,21 @@ Why Epinephrine is FATAL:
 2. Perioperative Management of Hypertrophic Cardiomyopathy. *Anesthesiology* 2019.
 3. The "Dagger-shaped" Doppler Profile. *Circulation* 2018.
 4. Bisferiens Pulse Recognition. *Critical Care Medicine* 2017.
+
+## Architecture and workflow
+
+**Evidence for competing explanations**
+
+```mermaid
+flowchart LR
+    N1["Pressure trend"] --> N2["Hemodynamic review"]
+    N3["Echo findings"] --> N2
+    N4["Exposure history"] --> N2
+```
+
+**Review the simulated sequence**
+
+```mermaid
+flowchart LR
+    N1["Locate baseline findings"] --> N2["Align intraoperative changes"] --> N3["Compare competing mechanisms"] --> N4["List missing measurements"]
+```

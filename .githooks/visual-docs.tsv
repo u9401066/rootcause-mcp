@@ -1,0 +1,21 @@
+# Document path, then required screenshot paths from the repository root (tab-separated).
+ARCHITECTURE.md	docs/screenshots/session.png
+CONSTITUTION.md
+CONTRIBUTING.md
+README.md	docs/screenshots/session.png
+README.zh-TW.md	docs/screenshots/session.png
+ROADMAP.md
+docs/PHI_DATA_POLICY.md
+docs/agent_integration_guide.md	docs/screenshots/session.png
+docs/api.md	docs/screenshots/session.png
+docs/architecture/deep_rca_framework_v2.md
+docs/architecture/deep_reasoning_architecture.md
+docs/mvp_conformance_and_evaluation.md	docs/screenshots/session.png
+docs/research/github_landscape/README.md
+docs/responsibilities.md
+examples/dynamic_lvot_obstruction_sam/README.md
+examples/lvad_suction_event/README.md
+examples/postop_pe_death/README.md	docs/screenshots/pe.png
+examples/pris_status_epilepticus/README.md
+examples/realistic_delayed_diagnosis/README.md
+examples/trauma_hyperkalemia_arrest/README.md	docs/screenshots/mtp.png

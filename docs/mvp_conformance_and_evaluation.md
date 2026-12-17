@@ -4,6 +4,31 @@
 > 與跨-Agent 評估的 canonical 說明；live MCP resources 仍是 payload schema 的
 > authoritative source。
 
+## 架構與流程
+
+**報告依據**
+
+```mermaid
+flowchart LR
+    N1["來源與原文"] --> N2["證據鏈"]
+    N3["鑑別假說"] --> N4["必要檢查"]
+    N2 --> N5["報告契約"]
+    N4 --> N5
+```
+
+**結案前的查核**
+
+```mermaid
+flowchart LR
+    N1["核對來源處置"] --> N2["檢查證據與根因連結"] --> N3["重算報告狀態"] --> N4["保留人工審閱結果"]
+```
+
+### 操作畫面
+
+用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論。
+
+![用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論](screenshots/session.png)
+
 ## 目前可以宣稱什麼
 
 | 範圍 | 目前狀態 | 可接受的宣稱 |

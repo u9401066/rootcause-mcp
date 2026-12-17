@@ -4,6 +4,24 @@
 資料庫、WAL/SHM、checkpoint、匯出報告、CI artifact，以及 issue、PR 和 commit
 歷史。此 repository 與一般 CI runner 均視為**非臨床資料安全區域**。
 
+## 架構與流程
+
+**敏感內容可能落在哪裡**
+
+```mermaid
+flowchart LR
+    N1["原始臨床資料"] --> N2["文字與附件"]
+    N1 --> N3["日誌與暫存"]
+    N1 --> N4["匯出與截圖"]
+```
+
+**發表前的檢查**
+
+```mermaid
+flowchart LR
+    N1["改用合成案例"] --> N2["逐項檢查可識別內容"] --> N3["核對中繼資料"] --> N4["有疑慮就停止提交"]
+```
+
 ## 不得提交真實 PHI
 
 - 不得把任何可識別真實病人的 PHI/PII 提交、貼上或上傳至 repository、issue、

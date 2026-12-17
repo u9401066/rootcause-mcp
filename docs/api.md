@@ -15,6 +15,30 @@ explanatory copy while persisted diagnosis, test, drug, device, procedure, quote
 code, enum, JSON, and FHIR values remain unchanged. MCP localization does not add
 clinical reasoning; the host Agent must still construct the source-grounded DDx.
 
+## Architecture and workflow
+
+**Session and evidence objects**
+
+```mermaid
+flowchart LR
+    N1["Session"] --> N2["Source manifest"] --> N3["Evidence"]
+    N3 --> N4["Hypotheses"]
+    N1 --> N5["Review state"]
+```
+
+**How to inspect a session**
+
+```mermaid
+flowchart LR
+    N1["Start session"] --> N2["Record sources"] --> N3["Retrieve state"] --> N4["Review evidence gaps"]
+```
+
+### Example output
+
+The local session handler opens a synthetic near miss in temporary storage. GATHER and zero sources show why a conclusion is premature.
+
+![The local session handler opens a synthetic near miss in temporary storage](screenshots/session.png)
+
 ## Common Contract
 
 Every tool name begins with `rc_`, accepts an object `input_schema`, and declares a

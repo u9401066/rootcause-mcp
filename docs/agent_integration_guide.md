@@ -12,6 +12,30 @@ a case; their schemas override copied examples in this guide.
 
 ---
 
+## Architecture and workflow
+
+**Host and server responsibilities**
+
+```mermaid
+flowchart LR
+    N1["Host extracts sources"] --> N2["Manifest"]
+    N2 --> N3["Server evidence registry"] --> N4["Audit report"]
+    N5["Human reviewer"] --> N6["Review decision"]
+```
+
+**From a new session to review**
+
+```mermaid
+flowchart LR
+    N1["Register sources"] --> N2["Extract exact snippets"] --> N3["Challenge alternatives"] --> N4["Inspect missing evidence"] --> N5["Review report"]
+```
+
+### Example output
+
+The local session handler opens a synthetic near miss in temporary storage. GATHER and zero sources show why a conclusion is premature.
+
+![The local session handler opens a synthetic near miss in temporary storage](screenshots/session.png)
+
 ## 🎯 Core Principle
 
 **You (the Agent) do the thinking. We (MCP) provide the structure.**

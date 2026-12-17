@@ -57,3 +57,21 @@ This patient: 8 mg/kg/hr × 48+ hours = HIGH RISK
 3. ✅ **立即停止 Propofol**
 4. ✅ 換成其他鎮靜劑 (Dexmedetomidine, Midazolam)
 5. ✅ 支持性治療 (RRT if needed)
+
+## 架構與流程
+
+**競爭解釋所需的資料**
+
+```mermaid
+flowchart LR
+    N1["輸注紀錄"] --> N2["暴露時程"]
+    N3["代謝與肌肉指標"] --> N4["器官變化"]
+    N5["感染證據"] --> N6["其他假說"]
+```
+
+**避免事後倒推**
+
+```mermaid
+flowchart LR
+    N1["固定時間軸"] --> N2["核對輸注單位"] --> N3["比較症狀出現先後"] --> N4["標記不能排除的解釋"]
+```

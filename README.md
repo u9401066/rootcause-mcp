@@ -16,6 +16,32 @@
 
 **English** | [繁體中文](README.zh-TW.md)
 
+## Architecture and workflow
+
+**Who supplies each part of the review**
+
+```mermaid
+flowchart LR
+    N1["Host agent"] --> N2["Source inventory"] --> N3["Evidence records"]
+    N3 --> N4["Hypotheses"]
+    N3 --> N5["Cause analysis"]
+    N4 --> N6["Review report"]
+    N5 --> N6
+```
+
+**What happens after session creation**
+
+```mermaid
+flowchart LR
+    N1["Start session"] --> N2["Register sources"] --> N3["Audit evidence gaps"] --> N4["Challenge hypotheses"] --> N5["Human review"]
+```
+
+### Example output
+
+The local session handler opens a synthetic near miss in temporary storage. GATHER and zero sources show why a conclusion is premature.
+
+![The local session handler opens a synthetic near miss in temporary storage](docs/screenshots/session.png)
+
 ## Mission
 
 RootCause MCP enables general-purpose agents such as Claude Code, Codex, Cline,

@@ -11,6 +11,24 @@
 3. 應採 dependency、sidecar、adapter、benchmark，還是只引用概念？
 4. 如何留下可重現的軟體、論文、資料集與授權引用？
 
+## 架構與流程
+
+**哪些工具可重用**
+
+```mermaid
+flowchart LR
+    N1["公開專案"] --> N2["資料擷取"]
+    N1 --> N3["推理與因果模型"]
+    N1 --> N4["執行與追蹤"]
+```
+
+**採用新來源的條件**
+
+```mermaid
+flowchart LR
+    N1["確認版本與授權"] --> N2["比對能力重疊"] --> N3["檢查證據來源"] --> N4["選擇接入方式"]
+```
+
 ## 總結判定
 
 公開專案已大量覆蓋 DDx、FHIR/EHR、raw document extraction、RCA templates、agent runtime、trace、benchmark 與統計因果推論。RootCause MCP 不應在這些層面繼續擴張成另一個通用平台。

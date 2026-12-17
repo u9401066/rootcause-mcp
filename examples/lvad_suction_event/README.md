@@ -83,3 +83,21 @@ Power Spike + Low PI + Hemolysis
 | DATA_SOURCE_03 | LVAD Controller Log |
 | DATA_SOURCE_04 | Lab 結果 |
 | DATA_SOURCE_05 | 臨床更新 |
+
+## 架構與流程
+
+**低流量警報的證據**
+
+```mermaid
+flowchart LR
+    N1["控制器趨勢"] --> N2["低流量解釋"]
+    N3["超音波"] --> N2
+    N4["溶血相關檢驗"] --> N2
+```
+
+**如何核對競爭假說**
+
+```mermaid
+flowchart LR
+    N1["確認警報時間"] --> N2["對照泵速與影像"] --> N3["比較吸空及血栓假說"] --> N4["列出尚缺證據"]
+```
