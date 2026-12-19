@@ -24,6 +24,7 @@
 flowchart LR
     N1["Host agent"] --> N2["Source inventory"] --> N3["Evidence records"]
     P["Domain playbook"] -.->|Review prompts| N4["Hypotheses"]
+    Q["Comparison protocol"] -.->|Check acquisition lineage| N2
     N3 --> N4
     N3 --> N5["Cause analysis"]
     N4 --> N6["Review report"]
@@ -35,6 +36,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     N1["Start session"] --> N2["Register sources"] --> N3["Audit evidence gaps"]
+    N3 -->|Candidate records| C["Check timing and context"] --> N4
     N3 --> N4["Challenge hypotheses"] --> N5["Human review"]
     N3 -->|Unresolved| N6["Keep preliminary"]
 ```
@@ -48,6 +50,7 @@ The local session handler opens a synthetic near miss in temporary storage. GATH
 [Review three synthetic cardiovascular cases](examples/cardiovascular_signal_review/README.md)
 covering ECG cable reversal, displaced chest electrodes and discordant pulse readings.
 The playbook keeps possible disease and acquisition errors open together.
+The [comparison example](examples/cardiovascular_observation_review/README.md) checks which records can challenge those explanations and which observations are still missing.
 
 ## Mission
 
@@ -503,11 +506,12 @@ skipping them:
 
 Inspect domain knowledge and case states with **0 tool call overhead**:
 
-- **Static Protocol & Template URIs** (20 resources in this checkout):
+- **Static Protocol & Template URIs** (21 resources in this checkout):
   - `clinical://contracts/case-input-manifest`: canonical multi-source handoff schema.
   - `clinical://contracts/case-analysis-report`: canonical standardized output schema.
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 4-Tier backward causal reasoning SOP.
   - `clinical://protocols/clinical-reasoning-sop`: Core diagnostic investigation playbook.
+  - `clinical://protocols/cardiovascular-observation-review` [Choose a comparison record](examples/cardiovascular_observation_review/README.md) by acquisition, timing and context. Keep ties and missing evidence visible.
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss and adverse-event barrier-analysis protocol.
   - `clinical://protocols/timeline-patterns`: Source-faithful temporal-pattern definitions.
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown report template.

@@ -5,6 +5,10 @@ if [[ ${1:-} == --signal-review ]]; then
     exec uv run --locked --extra dev pytest -q --tb=short -s -o addopts= \
         tests/test_cardiovascular_signal_review.py::test_synthetic_review_stays_open
 fi
+if [[ ${1:-} == --observation-review ]]; then
+    exec uv run --locked --extra dev pytest -q --tb=short -s -o addopts= \
+        tests/test_cardiovascular_observation_review.py::test_read_only_shortlist
+fi
 python3 .githooks/visual-docs || exit 1
 git diff --cached --check
 files=$(git diff --cached --name-only --diff-filter=ACMR)
@@ -17,6 +21,12 @@ while read -r name; do
         *.py) python_files+=("$name") ;;
     esac
     case "$name" in
+        tests/test_release_version.py)
+            if changed '^config/protocols/cardiovascular_observation_review[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
+                tests+=("$name::test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned")
+            else
+                tests+=("$name")
+            fi ;;
         tests/test_sdk_advanced_features.py) tests+=("$name::test_server_advanced_mcp_callbacks") ;;
         tests/test_*.py) tests+=("$name") ;;
         src/*.py)
@@ -37,6 +47,10 @@ fi
 if changed '^(config/domains/cardiovascular_signal_integrity[.]yaml|examples/cardiovascular_signal_review/.*[.]txt)$' &&
     ! changed '^tests/test_cardiovascular_signal_review[.]py$'; then
     tests+=(tests/test_cardiovascular_signal_review.py)
+fi
+if changed '^(config/domains/cardiovascular_signal_integrity[.]yaml|config/protocols/cardiovascular_observation_review[.]yaml|examples/cardiovascular_observation_review/(review[.]py|synthetic[.]json))$' &&
+    ! changed '^tests/test_cardiovascular_observation_review[.]py$'; then
+    tests+=(tests/test_cardiovascular_observation_review.py)
 fi
 if (( ${#tests[@]} )); then
     uv run --locked --extra dev pytest -q --tb=short -o addopts= "${tests[@]}"

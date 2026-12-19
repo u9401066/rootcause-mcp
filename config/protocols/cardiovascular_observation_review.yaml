@@ -1,0 +1,112 @@
+# Read-only, retrospective companion to the existing cardiovascular signal playbook.
+schema_version: "1.0"
+status: non_normative_retrospective_differential_aid
+domain_resource: clinical://domains/cardiovascular-signal-integrity
+scope: Compare existing de-identified records for a specified event. Never order a test or infer a diagnosis.
+safety_contract:
+  - A recording defect and a physiological abnormality can coexist. Review them separately.
+  - A unique comparator or a single surviving model cannot establish the cause. Unmodelled and mixed mechanisms remain possible.
+  - Missing, unaligned or unusable data are unknown. They provide neither a negative finding nor a zero flow or saturation.
+  - An independent acquisition can share physiological causes and method bias. Do not multiply likelihoods or count leads as independent patients.
+  - For active safety concerns defer to qualified clinicians. Do not use this protocol to direct care.
+decision_boundary:
+  case_state: PRELIMINARY
+  missing_evidence: INSUFFICIENT_DATA
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  evidence_added: false
+  provenance: Recover exact source spans, original acquisition IDs and typed times. A second file or display need not be a second acquisition.
+  temporal: Preserve source precision and explicit offsets. Unknown clock relationships stay unresolved.
+  handoff: Retain unresolved alternatives and both expected directions. New sources require operator-controlled replay of the complete manifest.
+  review: Only authorized reviewers can adjudicate source independence. A shortlist has no adjudication or finalization effect.
+  selection: Keep every eligible record whose question set is not a strict subset of another. Leave ties and incomparable alternatives open.
+  limits: Coverage measures only declared, testable questions. No expected information gain, cost, safety priority or probability is estimated.
+
+# Offer an original event and candidate records by acquisition ancestry, not by file name.
+# A check may be marked verified only with supporting acquisition metadata.
+common_checks:
+  same_event: Same subject and target interval. A documented repeat outside the interval is eligible only for the stated ECG comparison.
+  provenance_reviewed: Acquisition path and all upstream roots traced, including shared references and exported derivatives.
+  time_aligned: Clock relationship, device delay, physiological transit and averaging resolved to the precision required by the question.
+  adequate_quality: Original and comparison signals both interpretable for this use. Preserve flags, gaps and rejected beats.
+  context_matched: Changes in rhythm, loading, posture, ventilation, drugs, interventions and device settings accounted for.
+index_required: Retrieve an interpretable original event and its acquisition lineage before comparing records.
+shared_roots: Use shared ancestry for signal-quality review only. Seek a separate acquisition for the same interval.
+excluded:
+  derived_ecg: Axis, automated rhythm, RR and transformed leads share the acquired ECG.
+  derived_line: MAP, pulse pressure, pulse contour and other transforms can share one arterial channel.
+  derived_probe: Pulse rate, perfusion index, PPG amplitude and displayed SpO2 may use the same optical signal.
+  model_output: A fit, simulation, proof or score is not an independently acquired patient observation.
+
+# Candidate keys resolve in the linked playbook. Preserve the original planned test,
+# purpose and both expected outcomes. Questions apply only to the specified comparison.
+questions:
+  cable_map:
+    review: limb_reversal
+    candidate: arm_swap
+    references: [lead_reversal]
+    limit: Reversal patterns warrant a cable audit. Disease can coexist with acquisition error.
+  chest_landmarks:
+    review: chest_position
+    candidate: high_sites
+    references: [high_v1_v2, chest_offset]
+    limit: A P-wave cue requires organized atrial activation. A later normal tracing does not locate the original electrodes or exclude disease.
+  pressure_path:
+    review: irregular_pulses
+    candidate: line_response
+    references: [arterial_line, line_correction]
+    limit: Compare site and measurement method. The published correction and article are a single source lineage. A cuff average cannot resolve a beat.
+  peripheral_pulse:
+    review: irregular_pulses
+    candidate: optical_loss
+    references: [motion_perfusion]
+    limit: Preserved pulses at a different site may coexist with local vasoconstriction. A weak optical pulse alone does not measure output.
+  forward_variation:
+    review: irregular_pulses
+    candidate: variable_ejection
+    references: [rr_history, af_loading]
+    limit: VTI is a velocity integral. Volume requires appropriate geometry. Variation alone cannot separate filling, afterload and contractility.
+  systemic_flow:
+    review: irregular_pulses
+    candidate: low_flow
+    references: [regional_flow]
+    limit: A systemic flow comparison does not adjudicate organ perfusion. Preserve regional and temporal uncertainty.
+  oxygenation:
+    review: irregular_pulses
+    candidate: hypoxemia
+    references: [motion_perfusion, occult_hypoxemia]
+    limit: Match arterial specimen, time and saturation definition. A normal probe reading cannot exclude missed hypoxemia.
+
+# Eligibility requires all common checks plus the named checks for each question.
+# A record can be adequate for one question while inadequate for another.
+comparators:
+  documented_ecg_repeat:
+    cable_map:
+      original_wiring_recorded: Original cable mapping documented independently of waveform interpretation.
+      repeat_geometry: Comparable rhythm, chest sites, cardiac orientation, posture, filtering and gain on a verified repeat.
+    chest_landmarks:
+      original_landmarks_recorded: Original chest landmarks and intentional high placements documented independently of morphology.
+      repeat_geometry: Comparable rhythm, posture, anatomical references, filtering and gain with documented repeat sites.
+  pressure_waveform:
+    pressure_path:
+      line_audit: Index site, transducer level, zero and dynamic response available for review.
+      site_comparison: Separate pressure acquisition with comparable or explicitly accounted site, level and method.
+    peripheral_pulse:
+      pulse_pairing: Retain an identifiable pressure pulse window for each reviewed electrical beat and optical interval.
+      probe_audit: Index probe contact, motion, local perfusion and device processing assessed.
+  separate_optical_trace:
+    peripheral_pulse:
+      pulse_pairing: Electrical beat and optical comparison windows aligned across sites.
+      probe_audit: Contact, motion, local perfusion and processing assessed at both sites.
+  lvot_doppler:
+    forward_variation:
+      geometry: Document LVOT sample position, alignment and comparable acquisition geometry.
+      beat_pairing: Verify rhythm, preceding intervals and synchronized forward-flow windows with the arterial trace.
+  flow_and_perfusion_review:
+    systemic_flow:
+      independent_flow: Independent systemic flow estimate with site, direction, calibration and interval documented.
+      regional_context: Review contemporaneous regional perfusion or organ trends and competing causes.
+  arterial_cooximetry:
+    oxygenation:
+      arterial_specimen: Independently documented valid arterial sample and sampling time.
+      oxygen_context: Matched saturation definition, ventilatory context and oxygen exposure.

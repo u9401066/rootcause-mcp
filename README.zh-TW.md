@@ -24,6 +24,7 @@
 flowchart LR
     N1["宿主代理"] --> N2["來源清單"] --> N3["證據紀錄"]
     P["領域手冊"] -.->|審核問題| N4["鑑別假說"]
+    Q["下一筆查證規則"] -.->|核對獨立來源| N2
     N3 --> N4
     N3 --> N5["事件原因分析"]
     N4 --> N6["審查報告"]
@@ -35,6 +36,7 @@ flowchart LR
 ```mermaid
 flowchart LR
     N1["建立案件"] --> N2["登錄來源"] --> N3["檢查證據缺口"]
+    N3 -->|可比對紀錄| C["核對時鐘與情境"] --> N4
     N3 --> N4["挑戰假說"] --> N5["人工審閱"]
     N3 -->|缺口未解| N6["保留初稿"]
 ```
@@ -46,6 +48,7 @@ flowchart LR
 ![用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論](docs/screenshots/session.png)
 
 [三個心血管合成案例](examples/cardiovascular_signal_review/README.md)示範如何審查 ECG 左右手接線交換、胸前電極位移，以及心律與周邊脈搏不一致。審查時保留量測失真與真實病變並存的可能。
+可用[查證範例](examples/cardiovascular_observation_review/README.md)檢查哪些紀錄有助區分這些解釋，以及哪些資訊仍缺少。
 
 ## 核心目標
 
@@ -477,11 +480,12 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
 
 無須消耗 Tool Call 即可即時讀取專業臨床協議與案例狀態：
 
-- **靜態協議與範本 URI**（本版共 20 個 resources）：
+- **靜態協議與範本 URI**（本版共 21 個 resources）：
   - `clinical://contracts/case-input-manifest`: canonical 多來源交接 schema。
   - `clinical://contracts/case-analysis-report`: canonical 標準化輸出 schema。
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 麻醉專科 4-Tier 倒推因果推理 SOP。
   - `clinical://protocols/clinical-reasoning-sop`: 臨床鑑別診斷標準作業流程。
+  - `clinical://protocols/cardiovascular-observation-review` [查證範例](examples/cardiovascular_observation_review/README.md)依量測來源、時鐘與情境挑出可檢驗既定問題的紀錄，保留無解和並列。
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss 與 adverse-event 屏障分析 protocol。
   - `clinical://protocols/timeline-patterns`: 保留來源時間精度的 temporal-pattern 定義。
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown 報告範本。

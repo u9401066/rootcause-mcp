@@ -1,0 +1,26 @@
+{
+  "questions": ["pressure_path", "peripheral_pulse", "oxygenation"],
+  "index": {"state": "usable", "roots": ["radial-A", "optics-A"]},
+  "records": {
+    "line_summary": {
+      "kind": "derived_line", "state": "usable", "roots": ["radial-A"]
+    },
+    "reexport": {
+      "kind": "pressure_waveform", "state": "usable", "roots": ["radial-A"],
+      "verified": ["same_event", "provenance_reviewed", "time_aligned", "adequate_quality", "context_matched", "line_audit", "site_comparison"]
+    },
+    "unmatched_probe": {
+      "kind": "separate_optical_trace", "state": "usable", "roots": ["optics-B"],
+      "verified": ["same_event", "provenance_reviewed", "adequate_quality", "context_matched", "pulse_pairing", "probe_audit"]
+    },
+    "after_change": {
+      "kind": "pressure_waveform", "state": "usable", "roots": ["pressure-B"],
+      "verified": ["same_event", "provenance_reviewed", "time_aligned", "adequate_quality", "line_audit", "site_comparison"]
+    },
+    "pressure_repeat": {
+      "kind": "pressure_waveform", "state": "usable", "roots": ["pressure-C"],
+      "verified": ["same_event", "provenance_reviewed", "time_aligned", "adequate_quality", "context_matched", "line_audit", "site_comparison", "pulse_pairing", "probe_audit"]
+    },
+    "arterial_sample": {"kind": "arterial_cooximetry", "state": "missing"}
+  }
+}

@@ -24,6 +24,7 @@ flowchart LR
     N1["Session"] --> N2["Source manifest"] --> N3["Evidence"]
     N3 --> N4["Hypotheses"]
     N1 --> N5["Review state"]
+    P["Observation protocol"] -.->|Questions only| N5
 ```
 
 **How to inspect a session**
@@ -31,6 +32,8 @@ flowchart LR
 ```mermaid
 flowchart LR
     N1["Start session"] --> N2["Record sources"] --> N3["Retrieve state"] --> N4["Review evidence gaps"]
+    N4 --> N5["Check acquisition and timing"]
+    N5 -->|Unresolved| N6["Keep preliminary"]
 ```
 
 ### Example output
@@ -158,6 +161,7 @@ undocumented facade action.
 - `clinical://contracts/case-analysis-report`: Canonical standardized report schema.
 - `clinical://protocols/anesthesia-mm-rca-protocol`: 4-Tier backward causal reasoning SOP.
 - `clinical://protocols/clinical-reasoning-sop`: Core diagnostic investigation playbook.
+- `clinical://protocols/cardiovascular-observation-review` [Choose a comparison record](../examples/cardiovascular_observation_review/README.md) by acquisition, timing and context. Keep ties and missing evidence visible.
 - `clinical://templates/anesthesia-mm-rca-report-template`: Anesthesia M&M Markdown template.
 - `clinical://templates/near-miss-adverse-event-rca-template`: Near-miss & barrier failure template.
 - `clinical://domains/*`: Non-normative retrospective DDx prompts; never active-care
