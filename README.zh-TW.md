@@ -23,7 +23,8 @@
 ```mermaid
 flowchart LR
     N1["宿主代理"] --> N2["來源清單"] --> N3["證據紀錄"]
-    N3 --> N4["鑑別假說"]
+    P["領域手冊"] -.->|審核問題| N4["鑑別假說"]
+    N3 --> N4
     N3 --> N5["事件原因分析"]
     N4 --> N6["審查報告"]
     N5 --> N6
@@ -33,7 +34,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    N1["建立案件"] --> N2["登錄來源"] --> N3["檢查證據缺口"] --> N4["挑戰假說"] --> N5["人工審閱"]
+    N1["建立案件"] --> N2["登錄來源"] --> N3["檢查證據缺口"]
+    N3 --> N4["挑戰假說"] --> N5["人工審閱"]
+    N3 -->|缺口未解| N6["保留初稿"]
 ```
 
 ### 操作畫面
@@ -41,6 +44,8 @@ flowchart LR
 用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論。
 
 ![用暫存目錄建立合成近失事件，狀態為 GATHER，來源數為零，尚不能下結論](docs/screenshots/session.png)
+
+[三個心血管合成案例](examples/cardiovascular_signal_review/README.md)示範如何審查 ECG 左右手接線交換、胸前電極位移，以及心律與周邊脈搏不一致。審查時保留量測失真與真實病變並存的可能。
 
 ## 核心目標
 
@@ -472,7 +477,7 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
 
 無須消耗 Tool Call 即可即時讀取專業臨床協議與案例狀態：
 
-- **靜態協議與範本 URI**（2.0.0a3 快照共 19 個 resources）：
+- **靜態協議與範本 URI**（本版共 20 個 resources）：
   - `clinical://contracts/case-input-manifest`: canonical 多來源交接 schema。
   - `clinical://contracts/case-analysis-report`: canonical 標準化輸出 schema。
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 麻醉專科 4-Tier 倒推因果推理 SOP。
@@ -483,9 +488,10 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
   - `clinical://templates/clinical-reasoning-report-template`: 通用 clinical reasoning 報告範本。
   - `clinical://templates/clinician-ddx-discussion-zh-tw`: 醫師版繁體中文 DDx 討論範本。
   - `clinical://templates/near-miss-adverse-event-rca-template`: 瑞士乳酪與屏障失效範本。
-  - `clinical://domains/*`: 9 個 non-normative retrospective DDx playbooks：
+  - `clinical://domains/*`: 10 個 non-normative retrospective DDx playbooks：
     `anaphylaxis-crisis`, `anesthesia-perioperative-arrest`,
-    `delayed-diagnosis-systems`, `difficult-airway-crisis`,
+    `cardiovascular-signal-integrity`, `delayed-diagnosis-systems`,
+    `difficult-airway-crisis`,
     `local-anesthetic-toxicity`, `lvad-mechanical-crisis`, `pediatric-opioid`,
     `perioperative-shock`, `toxicology-sedation`。
 - **動態案例資源範本 (Resource Templates)**（2.0.0a3 快照共 4 個）：

@@ -1,5 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${1:-} == --signal-review ]]; then
+    # Local replay of the three public synthetic records only, including on a clean tree.
+    exec uv run --locked --extra dev pytest -q --tb=short -s -o addopts= \
+        tests/test_cardiovascular_signal_review.py::test_synthetic_review_stays_open
+fi
 python3 .githooks/visual-docs || exit 1
 git diff --cached --check
 files=$(git diff --cached --name-only --diff-filter=ACMR)
@@ -25,6 +30,13 @@ if (( ${#python_files[@]} )); then
 fi
 if changed '^(uv.lock|pyproject\.toml|src/rootcause_mcp/server_v2.py)$'; then
     tests+=(tests/test_mcp_tools.py::test_sdk2_lifespan_exposes_complete_tool_catalog)
+fi
+if changed '^config/domains/cardiovascular_signal_integrity[.]yaml$'; then
+    tests+=(tests/test_domain_playbook_safety.py)
+fi
+if changed '^(config/domains/cardiovascular_signal_integrity[.]yaml|examples/cardiovascular_signal_review/.*[.]txt)$' &&
+    ! changed '^tests/test_cardiovascular_signal_review[.]py$'; then
+    tests+=(tests/test_cardiovascular_signal_review.py)
 fi
 if (( ${#tests[@]} )); then
     uv run --locked --extra dev pytest -q --tb=short -o addopts= "${tests[@]}"

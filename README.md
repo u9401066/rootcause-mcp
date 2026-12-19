@@ -23,7 +23,8 @@
 ```mermaid
 flowchart LR
     N1["Host agent"] --> N2["Source inventory"] --> N3["Evidence records"]
-    N3 --> N4["Hypotheses"]
+    P["Domain playbook"] -.->|Review prompts| N4["Hypotheses"]
+    N3 --> N4
     N3 --> N5["Cause analysis"]
     N4 --> N6["Review report"]
     N5 --> N6
@@ -33,7 +34,9 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-    N1["Start session"] --> N2["Register sources"] --> N3["Audit evidence gaps"] --> N4["Challenge hypotheses"] --> N5["Human review"]
+    N1["Start session"] --> N2["Register sources"] --> N3["Audit evidence gaps"]
+    N3 --> N4["Challenge hypotheses"] --> N5["Human review"]
+    N3 -->|Unresolved| N6["Keep preliminary"]
 ```
 
 ### Example output
@@ -41,6 +44,10 @@ flowchart LR
 The local session handler opens a synthetic near miss in temporary storage. GATHER and zero sources show why a conclusion is premature.
 
 ![The local session handler opens a synthetic near miss in temporary storage](docs/screenshots/session.png)
+
+[Review three synthetic cardiovascular cases](examples/cardiovascular_signal_review/README.md)
+covering ECG cable reversal, displaced chest electrodes and discordant pulse readings.
+The playbook keeps possible disease and acquisition errors open together.
 
 ## Mission
 
@@ -496,7 +503,7 @@ skipping them:
 
 Inspect domain knowledge and case states with **0 tool call overhead**:
 
-- **Static Protocol & Template URIs** (19 resources in the 2.0.0a3 snapshot):
+- **Static Protocol & Template URIs** (20 resources in this checkout):
   - `clinical://contracts/case-input-manifest`: canonical multi-source handoff schema.
   - `clinical://contracts/case-analysis-report`: canonical standardized output schema.
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 4-Tier backward causal reasoning SOP.
@@ -507,9 +514,10 @@ Inspect domain knowledge and case states with **0 tool call overhead**:
   - `clinical://templates/clinical-reasoning-report-template`: General clinical reasoning report template.
   - `clinical://templates/clinician-ddx-discussion-zh-tw`: Clinician-facing Traditional Chinese DDx discussion template.
   - `clinical://templates/near-miss-adverse-event-rca-template`: Swiss Cheese & barrier failure template.
-  - `clinical://domains/*`: 9 non-normative retrospective DDx playbooks:
+  - `clinical://domains/*`: 10 non-normative retrospective DDx playbooks:
     `anaphylaxis-crisis`, `anesthesia-perioperative-arrest`,
-    `delayed-diagnosis-systems`, `difficult-airway-crisis`,
+    `cardiovascular-signal-integrity`, `delayed-diagnosis-systems`,
+    `difficult-airway-crisis`,
     `local-anesthetic-toxicity`, `lvad-mechanical-crisis`, `pediatric-opioid`,
     `perioperative-shock`, and `toxicology-sedation`.
 - **Dynamic Case Resource Templates** (4 in the 2.0.0a3 snapshot):

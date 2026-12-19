@@ -1,0 +1,6 @@
+Synthetic retrospective vignette. No patient data or acquisition times.
+ECG shows variable RR intervals with no clearly discernible P waves.
+Radial arterial pulse amplitude varies from beat to beat.
+The optical monitor displays fewer pulses than the ECG monitor displays QRS complexes.
+The finger plethysmogram intermittently becomes weak.
+The displayed SpO2 alternates between a low and a normal reading.

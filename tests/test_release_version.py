@@ -44,7 +44,7 @@ def test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned() -> None:
     } == {"all": 46, "clinical": 25, "rca": 24, "condensed": 8}
 
     resources = get_static_resources()
-    assert len(resources) == 19
+    assert len(resources) == 20
     assert len(get_resource_templates()) == 4
     assert len(get_all_prompts()) == 5
 
@@ -59,7 +59,7 @@ def test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned() -> None:
         for resource in resources
         if not str(resource.uri).startswith(domain_prefix)
     }
-    assert len(runtime_domain_slugs) == 9
+    assert len(runtime_domain_slugs) == 10
 
     for readme_path in (Path("README.md"), Path("README.zh-TW.md")):
         text = readme_path.read_text(encoding="utf-8")

@@ -1,0 +1,401 @@
+# Use with the original recordings, acquisition metadata and clinical context.
+status: non_normative_retrospective_differential_aid
+domain: Cardiovascular monitoring
+scenario: Discordant 12-lead ECG, arterial pressure, pulse rate or pulse oximetry
+safety_contract:
+  - Preserve raw traces, timing, units, device settings and acquisition sites. A technical problem can coexist with disease.
+  - A missing or poor-quality channel is unknown. Never assign an electrode position, rhythm, output or oxygenation state from one clue.
+  - No patient-specific treatment. Active care and retrospective conclusions require qualified clinical review.
+  - Studies motivate questions only. A simulated trace, derived measurement or proof supplies no independent patient observation or calibrated likelihood ratio.
+management_boundary:
+  omitted: true
+  reason: Retrospective review of measurements and alternative explanations only.
+
+# These are proposal fields. Attach only case-relevant entries to an actual evidence ledger.
+hypothesis_context:
+  certainty: POSSIBLE
+  reasoning_basis: MECHANISM_INFERENCE
+  confidence_rationale: Candidate for review only. The available observations allow more than one mechanism.
+review_contract:
+  eligible_for_calibration: false
+  missing_evidence: INSUFFICIENT_DATA
+  prerequisites:
+    - Check record identity, clock synchronization, sampling, filtering and signal quality before comparing channels.
+    - Record missing evidence for each candidate. Ask what an adequate result in either direction would change.
+    - Do not select a leading cause by list order. Seek a qualified review of source independence, contradictions and competing risks.
+  counterfactual_limits:
+    - Match rhythm, cardiac source, gain and lead configuration before applying an exact lead permutation.
+    - For a virtual irregular-versus-regular comparison match mean ventricular rate, duration and loading assumptions. Vary atrial contribution separately.
+    - For a partial time window integrate the measured flow over its exact boundaries. Specify forward or net flow and measurement site.
+    - For complete beats at one site use the count per elapsed time and arithmetic mean SV over those same beats, including weak or zero forward beats. Do not average instantaneous rates.
+    - An undetected peripheral pulse has unknown forward SV. Missing flow, unaligned timestamps and missing beats cannot be imputed as zero.
+    - Keep systemic output, regional flow, arterial oxygen saturation, oxygen content and optical signal quality separate.
+    - Review oxygen delivery with flow, hemoglobin and arterial oxygen content. Optical amplitude alone cannot determine oxygen delivery.
+
+reviews:
+  limb_reversal:
+    question: Could an RA/LA cable reversal explain unexpected frontal polarity?
+    references: [ecg_standard, lead_reversal]
+    bias: Anchoring on wiring alone can obscure ischemia or anatomical variation.
+    dependence: Six limb leads share three active potentials. Preserved Einthoven closure cannot exclude a cable permutation.
+    limits:
+      - In an ideal isolated RA/LA swap, I changes sign, II exchanges with III and aVR exchanges with aVL. The Wilson reference, aVF and V1 through V6 are unchanged.
+      - Compare alternatives against a matched baseline. LA/LL exchange inverts III and exchanges I with II. In sinus rhythm, P amplitude in I greater than II can raise suspicion.
+      - RA/LL exchange inverts II and exchanges I with III with reversed signs. Check the full pattern and cable record.
+      - This mapping does not cover a neutral RL swap, simultaneous chest displacement, poor contact or changed cardiac activity.
+      - Negative lead I or positive aVR alone is nonspecific. Compare atrial rhythm, QRS axis, chest progression and the original acquisition map.
+    candidates:
+      arm_swap:
+        diagnosis: RA/LA electrode reversal
+        mechanism_category: TRAUMATIC_MECHANICAL
+        diagnostic_role: MIMIC
+        clinical_reasoning: Unexpected limb polarity with preserved precordial progression raises a wiring question.
+        uncertainty_factors: [Original cable map and comparable correctly acquired ECG unavailable]
+        planned_tests:
+          - name: Original cable audit and matched ECG comparison
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Documented RA/LA interchange with the reciprocal limb pattern and stable chest leads.
+            expected_refuting_result: Verified original wiring and persistence on a comparable standard recording weaken an isolated exchange.
+      dextrocardia:
+        diagnosis: Mirror-image dextrocardia
+        mechanism_category: CONGENITAL_GENETIC
+        diagnostic_role: ETIOLOGIC
+        clinical_reasoning: A reversed cardiac orientation can produce similar frontal polarity, although preserved R progression weighs against it.
+        uncertainty_factors: [Cardiac orientation and original chest positions unknown]
+        planned_tests:
+          - name: Review orientation on prior imaging and precordial progression
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Right-sided mirror anatomy with reversed progression at verified left chest sites.
+            expected_refuting_result: Left-sided apex and ordinary progression at verified sites weaken mirror anatomy.
+      ischemia:
+        diagnosis: Acute myocardial ischemia
+        mechanism_category: VASCULAR
+        diagnostic_role: ETIOLOGIC
+        must_not_miss: true
+        clinical_reasoning: Symptoms or dynamic changes require separate assessment even if limb leads were exchanged.
+        uncertainty_factors: [Timing of symptoms and independent serial findings unavailable]
+        planned_tests:
+          - name: Correlate symptoms with serial ECGs, troponin kinetics and imaging
+            purpose: DISCONFIRM
+            status: PLANNED
+            expected_supporting_result: Concordant evolving ischemic changes across verified tracings and independent findings.
+            expected_refuting_result: Adequately timed discordant findings and a better documented alternative weaken this explanation.
+
+  chest_position:
+    question: Could precordial placement create or hide an important pattern?
+    references: [ecg_standard, high_v1_v2, ecg_mimics, chest_offset, masked_st]
+    bias: Apparent normalization after repositioning can mask a dynamic or site-sensitive abnormality.
+    dependence: Chest leads share the Wilson reference. Repeat tracings also vary with physiology, posture and time.
+    limits:
+      - Review standard V1 and V2 at the right and left sternal borders in the fourth interspace. Check for intentionally high recordings.
+      - P-wave cues require organized interpretable atrial activity. Skip them in AF, pacing that obscures atrial activity or poor signal.
+      - High sites can mimic incomplete RBBB, anterior T inversion, septal Q waves or ST elevation. Low sites can mask abnormalities.
+      - Compare original landmarks and repeated recordings. An isolated morphology cannot identify displacement in centimeters.
+    candidates:
+      high_sites:
+        diagnosis: High V1/V2 placement
+        mechanism_category: TRAUMATIC_MECHANICAL
+        diagnostic_role: MIMIC
+        clinical_reasoning: A negative P in V1 or a negative P component in V2 with an organized rhythm prompts a landmark review.
+        uncertainty_factors: [Original interspaces and intended recording configuration unknown]
+        planned_tests:
+          - name: Verify original chest landmarks against a matched standard tracing
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Documented higher sites with a reproducible position-related morphology change.
+            expected_refuting_result: Original standard landmarks documented and the pattern persists at verified sites.
+      brugada:
+        diagnosis: Type 1 Brugada ECG pattern
+        mechanism_category: FUNCTIONAL_PHYSIOLOGIC
+        diagnostic_role: SYNDROMIC
+        must_not_miss: true
+        clinical_reasoning: A high right precordial recording can reveal a genuine pattern even if a standard recording appears normal.
+        uncertainty_factors: [Morphology and phenocopies require specialist assessment]
+        planned_tests:
+          - name: Specialist comparison of documented right precordial sites and clinical context
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Reproducible type 1 morphology at documented sites with relevant phenocopies addressed.
+            expected_refuting_result: Review identifies a different morphology and a corroborated alternative. A normal standard tracing alone is insufficient.
+      ischemia:
+        diagnosis: Anterior myocardial ischemia
+        mechanism_category: VASCULAR
+        diagnostic_role: ETIOLOGIC
+        must_not_miss: true
+        clinical_reasoning: Changing right precordial ST segments can reflect evolving pathology as well as acquisition changes.
+        uncertainty_factors: [Serial ECG timing and independent ischemia assessment unknown]
+        planned_tests:
+          - name: Review serial correctly placed ECGs with clinical, biomarker and imaging records
+            purpose: DISCONFIRM
+            status: PLANNED
+            expected_supporting_result: Evolving territorial changes concordant with independently documented ischemic findings.
+            expected_refuting_result: Adequate independent evaluation and a reproducible placement effect weaken ischemia as the source of the change.
+
+  irregular_pulses:
+    question: Can irregular ventricular activation alone explain pulse and oxygen monitor discordance?
+    references: [equal_rate, irregular_rhythm, rr_history, af_loading, atrial_activity, pulse_deficit, ppg_af, regional_flow, oxygen_delivery, arterial_line, line_correction, motion_perfusion, occult_hypoxemia]
+    bias: Counting multiple outputs from the same sensor as independent can exaggerate evidence for low flow or hypoxemia.
+    dependence: ECG rate shares QRS detections. Pressure indices share the arterial line. PPG amplitude, optical pulse rate and SpO2 share a probe. All may reflect the same weak beat.
+    limits:
+      - Verify the rhythm and QRS detection against ectopy, pacing and artifact. Match each electrical beat to arterial and optical windows allowing for propagation delay and monitor averaging.
+      - Review preceding and pre-preceding RR, ventricular loading, contractility and atrial activity. An irregular sequence alone specifies neither SV nor CO.
+      - Distinguish actual forward flow from a peripheral pressure wave and from a detected optical peak. A normal MAP or CO cannot establish regional perfusion.
+      - A weak plethysmogram can accompany low perfusion, motion or poor contact. It provides no deterministic direction of SpO2 error. A normal display can miss hypoxemia.
+    candidates:
+      variable_ejection:
+        diagnosis: AF-associated beat-to-beat variation in forward ejection
+        mechanism_category: FUNCTIONAL_PHYSIOLOGIC
+        diagnostic_role: ETIOLOGIC
+        clinical_reasoning: Variable filling and contractile state may produce small peripheral pulses at a similar average ventricular rate.
+        uncertainty_factors: [Adjudicated rhythm and synchronized beat-level forward flow missing]
+        planned_tests:
+          - name: Align the rhythm strip with beat-specific LVOT Doppler and valid arterial waveforms
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Verified AF and smaller forward velocity integrals with corresponding weak arterial beats at comparable geometry.
+            expected_refuting_result: Preserved ejection and arterial pulses during isolated optical dropouts weaken this explanation for the missing peaks.
+      low_flow:
+        diagnosis: Systemic hypoperfusion from reduced forward output
+        mechanism_category: VASCULAR
+        diagnostic_role: COMPLICATION
+        must_not_miss: true
+        clinical_reasoning: Weak pulses can accompany broader circulatory compromise independent of the ventricular rhythm.
+        uncertainty_factors: [Forward volume, hemoglobin, loading conditions and regional perfusion markers unavailable]
+        planned_tests:
+          - name: Compare independent flow estimates with time-matched perfusion and organ trends
+            purpose: DISCONFIRM
+            status: PLANNED
+            expected_supporting_result: Independently reduced systemic flow with concordant clinical perfusion abnormalities.
+            expected_refuting_result: Preserved flow and corroborating perfusion observations weaken global low flow while regional abnormalities remain possible.
+      line_response:
+        diagnosis: Arterial catheter measurement distortion
+        mechanism_category: TRAUMATIC_MECHANICAL
+        diagnostic_role: MIMIC
+        clinical_reasoning: Damping can alter pulse pressure and slope. Transducer level and zero can bias absolute pressure.
+        uncertainty_factors: [Line site, level, zero and dynamic response unknown]
+        planned_tests:
+          - name: Review recorded square-wave response and independent pressure comparison
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Abnormal dynamic response matching distortion or a documented zero or level error matching an offset.
+            expected_refuting_result: Adequate system response and concordant independent observations after accounting for site differences.
+      optical_loss:
+        diagnosis: Optical pulse underdetection or sensor interference
+        mechanism_category: TRAUMATIC_MECHANICAL
+        diagnostic_role: MIMIC
+        clinical_reasoning: Local vasoconstriction, motion or poor probe contact can attenuate the PPG independently of central ejection.
+        uncertainty_factors: [Probe metadata, signal quality, averaging and synchronized comparison unavailable]
+        planned_tests:
+          - name: Review raw PPG, quality flags and independent pulsatile signals
+            purpose: DISCRIMINATE
+            status: PLANNED
+            expected_supporting_result: Pulse gaps limited to a poor-quality probe while independent pulses persist after delay alignment.
+            expected_refuting_result: Concordant weak beats on adequate independent recordings weaken isolated optical loss.
+      hypoxemia:
+        diagnosis: Arterial hypoxemia
+        mechanism_category: FUNCTIONAL_PHYSIOLOGIC
+        diagnostic_role: COMPLICATION
+        must_not_miss: true
+        clinical_reasoning: True desaturation and probe error can coexist. A normal display during low perfusion can also be misleading.
+        uncertainty_factors: [Time-matched arterial oxygenation and signal quality unavailable]
+        planned_tests:
+          - name: Compare aligned arterial co-oximetry with the same saturation definition and ventilatory context
+            purpose: DISCONFIRM
+            status: PLANNED
+            expected_supporting_result: Concordant low measured arterial saturation in a valid contemporaneous sample.
+            expected_refuting_result: Preserved measured arterial saturation during an isolated low-quality optical event weakens hypoxemia for that interval only.
+
+# Structured literature provenance for retrospective review. A null DOI means none was returned in the consulted record.
+references:
+  ecg_standard:
+    citation: Kligfield P, Circulation 2007
+    pmid: '17322457'
+    doi: 10.1161/circulationaha.106.180200
+    url: https://pubmed.ncbi.nlm.nih.gov/17322457/
+    design: AHA/ACCF/HRS scientific statement
+    reviewed: abstract
+    finding: Standardizing resting ECG acquisition and recording technology matters to interpretation.
+    limits: Technical context only. No placement classifier or clinical decision threshold.
+  lead_reversal:
+    citation: Paul A, Indian Pacing Electrophysiol J 2023
+    pmid: '37739313'
+    doi: 10.1016/j.ipej.2023.09.005
+    url: https://pubmed.ncbi.nlm.nih.gov/37739313/
+    design: technical review
+    reviewed: full_text_sections
+    finding: With RA and LA interchanged, lead I inverts, II and III exchange, aVR and aVL exchange, aVF and the chest
+      leads are preserved under ideal recording.
+    limits: Unchanged source and electrodes apart from labelling, no neutral electrode swap. Mirror-image dextrocardia
+      may alter precordial R progression.
+  high_v1_v2:
+    citation: García-Niebla J, J Cardiovasc Nurs 2009
+    pmid: '19242281'
+    doi: 10.1097/jcn.0b013e318197aa73
+    url: https://pubmed.ncbi.nlm.nih.gov/19242281/
+    design: within-person comparison in 101 apparently healthy participants
+    reviewed: abstract
+    finding: Compared with the fourth interspace, higher V1/V2 placement was associated with negative P in V1, a negative
+      P component in V2 or negative P followed by rSr-prime in V1.
+    limits: Biphasic V1 alone is nonspecific. The P-wave cues require interpretable organized atrial activity.
+  ecg_mimics:
+    citation: Walsh B, Am J Emerg Med 2018
+    pmid: '29472037'
+    doi: 10.1016/j.ajem.2018.02.006
+    url: https://pubmed.ncbi.nlm.nih.gov/29472037/
+    design: clinical review
+    reviewed: abstract
+    finding: High V1/V2 can mimic incomplete RBBB, anterior T inversion, septal Q waves or ST elevation. High placement
+      can also reveal a true type 1 Brugada pattern.
+    limits: Retain ischemia, pulmonary embolism and primary electrical disease when clinically plausible. A placement
+      clue cannot decide pathology.
+  chest_offset:
+    citation: Kania M, Med Biol Eng Comput 2014
+    pmid: '24142562'
+    doi: 10.1007/s11517-013-1115-9
+    url: https://pubmed.ncbi.nlm.nih.gov/24142562/
+    design: interpolated precordial signals in 60 patients with cardiac disease
+    reviewed: abstract
+    finding: Morphology changed with electrode, direction and waveform segment. V2 was the most sensitive in this
+      sample.
+    limits: Interpolated positions. No universal distance threshold or unique inverse coordinate.
+  masked_st:
+    citation: Derkenne C, BMJ Case Rep 2017
+    pmid: '29212870'
+    doi: 10.1136/bcr-2017-221429
+    url: https://pubmed.ncbi.nlm.nih.gov/29212870/
+    design: single case report
+    reviewed: abstract
+    finding: A lower precordial recording appeared to normalize ST-T abnormalities which reappeared with restored
+      placement.
+    limits: Demonstrates possible masking. The report supplies neither prevalence nor a safe displacement threshold.
+  equal_rate:
+    citation: Clark DM, J Am Coll Cardiol 1997
+    pmid: '9316536'
+    doi: 10.1016/s0735-1097(97)00254-4
+    url: https://pubmed.ncbi.nlm.nih.gov/9316536/
+    design: random-order pacing comparison in 16 AF patients after AV node ablation
+    reviewed: abstract
+    finding: At matched average ventricular rates, irregular playback pacing had lower mean CO than regular pacing
+      (4.4 vs 5.2 L/min).
+    limits: Selected invasive pacing setting. Keep the group comparison separate from predictions for an individual
+      or a different rhythm protocol.
+  irregular_rhythm:
+    citation: Daoud EG, Am J Cardiol 1996
+    pmid: '8970422'
+    doi: 10.1016/s0002-9149(97)89297-1
+    url: https://pubmed.ncbi.nlm.nih.gov/8970422/
+    design: clinical study
+    reviewed: abstract
+    finding: Ventricular irregularity may contribute to impaired cardiac performance independently of rate.
+    limits: Short abstract. No quantitative effect or rate threshold extracted.
+  rr_history:
+    citation: Kerr AJ, Am J Cardiol 1998
+    pmid: '9874054'
+    doi: 10.1016/s0002-9149(98)00693-6
+    url: https://pubmed.ncbi.nlm.nih.gov/9874054/
+    design: pulsed Doppler study in 39 patients with chronic AF
+    reviewed: abstract
+    finding: Aortic VTI depended on the preceding and pre-preceding RR intervals, with greater sensitivity at higher
+      average rates.
+    limits: VTI is a velocity integral. Flow volume requires an appropriate cross-sectional area and acquisition geometry.
+  af_loading:
+    citation: Muntinga HJ, Heart 1999
+    pmid: '10525512'
+    doi: 10.1136/hrt.82.5.575
+    url: https://pubmed.ncbi.nlm.nih.gov/10525512/
+    design: prospective study in seven patients with chronic non-valvular AF
+    reviewed: abstract
+    finding: Beat-to-beat ejection fraction varied with cycle length, preload, afterload and contractility.
+    limits: Ejection fraction differs from forward stroke volume. Repeated beats within patients are dependent.
+  atrial_activity:
+    citation: Plappert F, J Physiol 2025
+    pmid: '41420468'
+    doi: 10.1113/jp289469
+    url: https://pubmed.ncbi.nlm.nih.gov/41420468/
+    design: computational model fitted to 17 SMURF participants
+    reviewed: abstract
+    finding: Uncoordinated atrial contractions reduced overall absolute fitting error relative to absent contractions.
+    limits: In-sample comparison. Systematic pressure errors remained. No external validation of a CRB circuit.
+  pulse_deficit:
+    citation: Mawatari K, J Cardiol 1988
+    pmid: '3221309'
+    doi: null
+    url: https://pubmed.ncbi.nlm.nih.gov/3221309/
+    design: Doppler and carotid pulse study in 15 AF patients selected for pulse deficit
+    reviewed: truncated_abstract
+    finding: A missing carotid pulse was observed despite appreciable preceding filling in some patients. Contractile
+      function may matter.
+    limits: A carotid pulse is distinct from a finger PPG signal. A missed peripheral peak cannot establish zero forward
+      volume.
+  ppg_af:
+    citation: Blass N, Annu Int Conf IEEE Eng Med Biol Soc 2025
+    pmid: '41336913'
+    doi: 10.1109/embc58623.2025.11252637
+    url: https://pubmed.ncbi.nlm.nih.gov/41336913/
+    design: conference paper on PPG classification
+    reviewed: abstract
+    finding: Pulse deficit features in PPG were investigated for AF recognition.
+    limits: Other heart-rate features could influence classification. No diagnosis, pulse threshold or saturation
+      calibration follows.
+  regional_flow:
+    citation: Huber W, Front Med (Lausanne) 2019
+    pmid: '30968023'
+    doi: 10.3389/fmed.2019.00050
+    url: https://pubmed.ncbi.nlm.nih.gov/30968023/
+    design: clinical review
+    reviewed: full_text_sections
+    finding: Macrovascular and microvascular perfusion can diverge even when MAP and CO appear adequate.
+    limits: A regional or organ perfusion claim requires additional site-specific evidence.
+  arterial_line:
+    citation: Saugel B, Crit Care 2020
+    pmid: '32331527'
+    doi: 10.1186/s13054-020-02859-w
+    url: https://pubmed.ncbi.nlm.nih.gov/32331527/
+    design: technical review
+    reviewed: full_text_sections
+    finding: Site, leveling, zero and dynamic response matter. Underdamping can inflate systolic and pulse pressure,
+      overdamping can attenuate them.
+    limits: Check the recorded waveform and dynamic-response assessment. A radial trace need not equal the central
+      waveform. See the Fig. 4 correction.
+  line_correction:
+    citation: Saugel B, Crit Care 2020
+    pmid: '32576244'
+    doi: 10.1186/s13054-020-03093-0
+    url: https://pubmed.ncbi.nlm.nih.gov/32576244/
+    design: published correction
+    reviewed: full_text_sections
+    finding: The corrected Fig. 4 in the arterial catheter review changes the arrow for amplitude A1.
+    limits: Same publication lineage as arterial_line. This contributes no independent evidence.
+  motion_perfusion:
+    citation: Gehring H, Respir Care 2002
+    pmid: '11749687'
+    doi: null
+    url: https://pubmed.ncbi.nlm.nih.gov/11749687/
+    design: controlled volunteer study using five pulse oximeters
+    reviewed: abstract
+    finding: Motion and low perfusion increased SpO2 and pulse-rate errors, particularly when combined.
+    limits: Older devices in a volunteer protocol. No universal dropout rule, saturation offset or device accuracy.
+  occult_hypoxemia:
+    citation: Gudelunas MK, Anesth Analg 2024
+    pmid: '38109495'
+    doi: 10.1213/ane.0000000000006755
+    url: https://pubmed.ncbi.nlm.nih.gov/38109495/
+    design: prospective study with arterial hemoximetry in 146 healthy volunteers
+    reviewed: abstract
+    finding: Low peripheral perfusion combined with darker skin pigmentation could yield falsely high SpO2 and missed
+      hypoxemia.
+    limits: Two devices and a controlled protocol. Do not infer a patient correction by skin category or dismiss a
+      low or normal reading.
+  oxygen_delivery:
+    citation: Treacher DF, BMJ 1998
+    pmid: '9804723'
+    doi: 10.1136/bmj.317.7168.1302
+    url: https://pubmed.ncbi.nlm.nih.gov/9804723/
+    design: physiology review
+    reviewed: full_text_sections
+    finding: Systemic oxygen delivery depends on cardiac output and arterial oxygen content. Hemoglobin and arterial
+      saturation contribute to content.
+    limits: Physiological definition only. No individual organ flow, extraction, tissue oxygenation or therapeutic
+      target follows.

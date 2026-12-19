@@ -13,6 +13,7 @@ docs/architecture/deep_reasoning_architecture.md
 docs/mvp_conformance_and_evaluation.md	docs/screenshots/session.png
 docs/research/github_landscape/README.md
 docs/responsibilities.md
+examples/cardiovascular_signal_review/README.md	docs/screenshots/cardiovascular-signal-review.png
 examples/dynamic_lvot_obstruction_sam/README.md
 examples/lvad_suction_event/README.md
 examples/postop_pe_death/README.md	docs/screenshots/pe.png
