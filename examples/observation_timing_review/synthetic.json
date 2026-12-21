@@ -1,0 +1,76 @@
+{
+  "scope": "synthetic",
+  "as_of_ms": 100,
+  "index": {
+    "state": "recorded",
+    "path": 1,
+    "epoch": 1,
+    "roots": [
+      1,
+      2
+    ],
+    "lineage_complete": true,
+    "observed_ms": 0,
+    "available_ms": 100
+  },
+  "channels": [
+    {
+      "state": "recorded",
+      "path": 1,
+      "epoch": 1,
+      "roots": [
+        1,
+        2
+      ],
+      "lineage_complete": true,
+      "observed_ms": 0,
+      "available_ms": 100,
+      "slot": 1,
+      "kind": "score",
+      "error_ms": null
+    },
+    {
+      "state": "recorded",
+      "path": 1,
+      "epoch": 1,
+      "roots": [
+        2,
+        3
+      ],
+      "lineage_complete": true,
+      "observed_ms": 0,
+      "available_ms": 100,
+      "slot": 2,
+      "kind": "timing_reference",
+      "error_ms": 0
+    },
+    {
+      "state": "recorded",
+      "path": 1,
+      "epoch": 1,
+      "roots": [
+        4
+      ],
+      "lineage_complete": true,
+      "observed_ms": 0,
+      "available_ms": 100,
+      "slot": 3,
+      "kind": "model_output",
+      "error_ms": null
+    },
+    {
+      "state": "recorded",
+      "path": 1,
+      "epoch": 1,
+      "roots": [
+        5
+      ],
+      "lineage_complete": true,
+      "observed_ms": 0,
+      "available_ms": 100,
+      "slot": 4,
+      "kind": "timing_reference",
+      "error_ms": 1000
+    }
+  ]
+}

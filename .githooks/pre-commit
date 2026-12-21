@@ -9,6 +9,10 @@ if [[ ${1:-} == --observation-review ]]; then
     exec uv run --locked --extra dev pytest -q --tb=short -s -o addopts= \
         tests/test_cardiovascular_observation_review.py::test_read_only_shortlist
 fi
+if [[ ${1:-} == --timing-review-stdin ]]; then
+    export ROOTCAUSE_CONFIG_DIR="$PWD/config"
+    exec uv run --locked --extra dev python -m examples.observation_timing_review.review
+fi
 python3 .githooks/visual-docs || exit 1
 git diff --cached --check
 files=$(git diff --cached --name-only --diff-filter=ACMR)
@@ -22,7 +26,7 @@ while read -r name; do
     esac
     case "$name" in
         tests/test_release_version.py)
-            if changed '^config/protocols/cardiovascular_observation_review[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
+            if changed '^config/protocols/(cardiovascular_observation_review|observation_timing_review)[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
                 tests+=("$name::test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned")
             else
                 tests+=("$name")
@@ -51,6 +55,10 @@ fi
 if changed '^(config/domains/cardiovascular_signal_integrity[.]yaml|config/protocols/cardiovascular_observation_review[.]yaml|examples/cardiovascular_observation_review/(review[.]py|synthetic[.]json))$' &&
     ! changed '^tests/test_cardiovascular_observation_review[.]py$'; then
     tests+=(tests/test_cardiovascular_observation_review.py)
+fi
+if changed '^(config/protocols/observation_timing_review[.]yaml|examples/observation_timing_review/(review[.]py|synthetic[.]json))$' &&
+    ! changed '^tests/test_observation_timing_review[.]py$'; then
+    tests+=(tests/test_observation_timing_review.py)
 fi
 if (( ${#tests[@]} )); then
     uv run --locked --extra dev pytest -q --tb=short -o addopts= "${tests[@]}"

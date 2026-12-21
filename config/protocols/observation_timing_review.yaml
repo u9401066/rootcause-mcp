@@ -1,0 +1,26 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Is there a documented clock channel for an independent timing check of this readout path in this setup?
+scope: Review the channel specifications already available at the decision cutoff. A specification contains no new observation or measured delay.
+requirements:
+  - Document the index path, setup epoch and complete acquisition ancestry first.
+  - Verify that the reference times the same path and setup epoch but uses disjoint acquisition roots.
+  - Confirm both event and availability times in milliseconds on one origin. A late specification cannot inform this decision.
+  - Require an explicit absolute error bound. Zero must be documented. Never fill unknowns with zero.
+  - Unknown lineage, a shared timebase or a copied channel cannot support a separate comparison.
+  - Review multiple qualifying sources individually. Do not pool precision or select one after observing outcomes.
+alternatives:
+  - direction_dependent_response
+  - distribution_or_effect_delay
+  - device_or_reporting_delay
+  - changed_context_or_omitted_mechanism
+excluded:
+  - Behavior at the stimulus, later recall, and a recorded score describe different things.
+  - A score, derived value, simulation or proof cannot supply an independent clock.
+  - Separate clocks may share bias. Source declarations alone cannot establish independence.
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  reviewer_required: true
