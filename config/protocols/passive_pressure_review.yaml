@@ -1,0 +1,30 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Which recorded channels support a passive single-compartment comparison at this cutoff?
+scope: Synthetic acquisition metadata only. No active-care use, setting selection, calibration or case writes.
+required_checks:
+  - Verify passive, leak-free, paired zero-flow holds, stable mechanics and a matched patient-side volume. Check total end-expiratory pressure, not a dial setting.
+  - Check constant inspiratory flow and a simultaneous peak at the same port before interpreting the resistive increment. This includes equipment resistance downstream of that port.
+  - For the partition require a separate calibrated esophageal swing across the same endpoints and explicit justification that it represents pleural pressure change.
+  - A common transducer can support a within-port difference. Keep its shared bias when propagating measurement uncertainty.
+  - No independent evidence follows from size, a calculated ratio, a second display, an algebraic proof or a simulation.
+  - Oxygen saturation, expired gas fractions, arterial content and tissue stores are distinct observables.
+alternatives:
+  - lung_elastance_or_recruitment
+  - chest_wall_or_abdominal_load
+  - airway_or_device_resistance
+  - intrinsic_peep_or_incomplete_exhalation
+  - respiratory_effort_or_leak
+  - measurement_or_timing_error
+  - unmodeled_or_mixed_mechanisms
+sources:
+  - https://pubmed.ncbi.nlm.nih.gov/16277736/
+  - https://pubmed.ncbi.nlm.nih.gov/37197768/
+  - https://pubmed.ncbi.nlm.nih.gov/19910329/
+  - https://pubmed.ncbi.nlm.nih.gov/25213641/
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  reviewer_required: true

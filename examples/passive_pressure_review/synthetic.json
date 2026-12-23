@@ -1,0 +1,107 @@
+{
+  "scope": "synthetic",
+  "as_of_ms": 1800,
+  "epoch": 1,
+  "breath": 1,
+  "conditions": {
+    "passive": true,
+    "leak_free": true,
+    "equilibrated_holds": true,
+    "stable_linear_mechanics": true,
+    "constant_flow": true,
+    "calibrated_pes": true,
+    "representative_pes": true
+  },
+  "channels": {
+    "peep": {
+      "quantity": "total_end_expiratory_hold",
+      "unit": "cmH2O",
+      "port": 1,
+      "roots": [
+        1
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 0,
+      "end_ms": 200,
+      "available_ms": 300,
+      "absolute_error": 0.5
+    },
+    "plateau": {
+      "quantity": "end_inspiratory_hold",
+      "unit": "cmH2O",
+      "port": 1,
+      "roots": [
+        1
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 1000,
+      "end_ms": 1600,
+      "available_ms": 1700,
+      "absolute_error": 0.5
+    },
+    "volume": {
+      "quantity": "patient_tidal_volume",
+      "unit": "mL",
+      "port": 1,
+      "roots": [
+        2
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 200,
+      "end_ms": 1000,
+      "available_ms": 1100,
+      "absolute_error": 0
+    },
+    "peak": {
+      "quantity": "end_flow_peak",
+      "unit": "cmH2O",
+      "port": 1,
+      "roots": [
+        1
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 1000,
+      "end_ms": 1000,
+      "available_ms": 1100,
+      "absolute_error": 0.5
+    },
+    "flow": {
+      "quantity": "inspiratory_flow",
+      "unit": "L/s",
+      "port": 1,
+      "roots": [
+        2
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 200,
+      "end_ms": 1000,
+      "available_ms": 1100,
+      "absolute_error": 0
+    },
+    "pes": {
+      "quantity": "esophageal_swing",
+      "unit": "cmH2O",
+      "port": 2,
+      "roots": [
+        3
+      ],
+      "lineage_complete": true,
+      "epoch": 1,
+      "breath": 1,
+      "start_ms": 200,
+      "end_ms": 1600,
+      "available_ms": 1700,
+      "absolute_error": 0.5
+    }
+  }
+}
