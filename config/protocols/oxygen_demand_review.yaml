@@ -1,0 +1,24 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Which paired measurements could constrain a change in resting oxygen demand?
+scope: Synthetic source metadata only. No case writes or clinical estimates.
+required_checks:
+  - Require distinct, ordered baseline and follow-up windows with aligned VO2 and VCO2 means at STPD in each.
+  - Check availability at cutoff, independent supply assessment and comparable resting conditions.
+  - A shared gas analyzer is acceptable for paired arithmetic. Preserve its common error lineage.
+  - Do not substitute tissue demand for achieved uptake or intake volume for retained water.
+  - Separate the same-window exchange ratio from a latent tissue respiratory quotient.
+  - A proof, a weight regression, a simulated oxygen ledger or another derived display adds no observation.
+alternatives:
+  - different_tissue_mix_at_equal_weight
+  - additional_fluid_without_direct_resting_cost
+  - reduced_flow_or_oxygen_content
+  - changing_carbon_dioxide_stores_or_leak
+  - altered_temperature_work_or_drug_effect
+  - shared_sensor_bias
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  reviewer_required: true

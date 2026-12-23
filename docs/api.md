@@ -164,6 +164,7 @@ undocumented facade action.
 - `clinical://protocols/cardiovascular-observation-review` [Choose a comparison record](../examples/cardiovascular_observation_review/README.md) by acquisition, timing and context. Keep ties and missing evidence visible.
 - `clinical://protocols/observation-timing-review` [Review clock channels](../examples/observation_timing_review/README.md) for shared acquisition, setup, precision and availability before a synthetic comparison.
 - `clinical://protocols/passive-pressure-review` [Review a passive breath](../examples/passive_pressure_review/README.md) for patient-side volume, paired holds, flow and the provenance of the esophageal swing.
+- `clinical://protocols/oxygen-demand-review` [Review gas windows, supply constraints and extra-water lineage](../examples/oxygen_demand_review/README.md)
 - `clinical://templates/anesthesia-mm-rca-report-template`: Anesthesia M&M Markdown template.
 - `clinical://templates/near-miss-adverse-event-rca-template`: Near-miss & barrier failure template.
 - `clinical://domains/*`: Non-normative retrospective DDx prompts; never active-care

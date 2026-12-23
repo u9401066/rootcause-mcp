@@ -480,7 +480,7 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
 
 無須消耗 Tool Call 即可即時讀取專業臨床協議與案例狀態：
 
-- **靜態協議與範本 URI**（本版共 23 個 resources）：
+- **靜態協議與範本 URI**（本版共 24 個 resources）：
   - `clinical://contracts/case-input-manifest`: canonical 多來源交接 schema。
   - `clinical://contracts/case-analysis-report`: canonical 標準化輸出 schema。
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 麻醉專科 4-Tier 倒推因果推理 SOP。
@@ -488,6 +488,7 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
   - `clinical://protocols/cardiovascular-observation-review` [查證範例](examples/cardiovascular_observation_review/README.md)依量測來源、時鐘與情境挑出可檢驗既定問題的紀錄，保留無解和並列。
   - `clinical://protocols/observation-timing-review` [校時查證](examples/observation_timing_review/README.md)在提案前檢查另一條計時通路是否同源、可用、適用於同一設定且誤差界已知。
   - `clinical://protocols/passive-pressure-review` [被動呼吸量測審閱](examples/passive_pressure_review/README.md)分開核對總力學、流阻和肺與胸壁的分配，同步保留共用誤差。
+  - `clinical://protocols/oxygen-demand-review` [配對耗氧、供應限制與額外水量的來源審閱](examples/oxygen_demand_review/README.md)
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss 與 adverse-event 屏障分析 protocol。
   - `clinical://protocols/timeline-patterns`: 保留來源時間精度的 temporal-pattern 定義。
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown 報告範本。

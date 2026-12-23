@@ -1,0 +1,19 @@
+{
+  "scope": "synthetic",
+  "as_of_ms": 1500000,
+  "comparable_rest": true,
+  "before": {
+    "stable": true, "gas_stores_steady": true, "leak_excluded": true,
+    "vo2": {"basis":"mean_vo2_stpd","start_ms":0,"end_ms":600000,"available_ms":601000,"roots":[1]},
+    "vco2": {"basis":"mean_vco2_stpd","start_ms":0,"end_ms":600000,"available_ms":601000,"roots":[1]},
+    "supply": {"basis":"independent_not_limited","start_ms":0,"end_ms":600000,"available_ms":605000,"roots":[2]}
+  },
+  "after": {
+    "stable": true, "gas_stores_steady": true, "leak_excluded": true,
+    "vo2": {"basis":"mean_vo2_stpd","start_ms":800000,"end_ms":1400000,"available_ms":1401000,"roots":[1]},
+    "vco2": {"basis":"mean_vco2_stpd","start_ms":800000,"end_ms":1400000,"available_ms":1401000,"roots":[1]},
+    "supply": {"basis":"independent_not_limited","start_ms":800000,"end_ms":1400000,"available_ms":1405000,"roots":[2]}
+  },
+  "weight": {"basis":"scale_change_kg","start_ms":0,"end_ms":1400000,"available_ms":1410000,"roots":[3]},
+  "water": {"basis":"independent_extra_water_change_kg","start_ms":0,"end_ms":1400000,"available_ms":1420000,"roots":[4]}
+}
