@@ -102,6 +102,7 @@ Use literature tools only when the user requests evidence lookup or when a quant
 先讀[分工與相依原則](docs/responsibilities.md)。
 
 - 外部計算需保留輸入對應、量表版本、適用性與來源。禁止把分數、模擬或證明當作新的獨立病人觀察、校準用文獻或已確認的病因。
+- [壓力和區域量測](examples/regional_review/README.md)需分開審查有效時窗、可用時間、上游量測及擬合來源。TCD 速度、區域飽和度或氧輸送都不能直接充當腦攝氧或缺氧金標。公開波形的驗證要先固定用途、分組、時間、失敗規則和基準，唯讀本機處理，僅保留授權彙總。
 - 不替外部工具增加跨庫讀取權限。沿用既有 manifest、報告 schema、來源審查、人工覆核和 PHI 規則。
 - 變更 SDK 後用鎖檔安裝全部 extras，重跑工具探索、案例重播、報告與型別檢查。不要因數值套件相依衝突而移除 causal 選配功能。
 

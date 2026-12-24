@@ -1,0 +1,23 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Which regional channel can be compared with a pressure window without reusing its source or a training target?
+scope: Metadata of synthetic designs only. No case writes, physiology values, estimates of likelihood or named records.
+required_checks:
+  - Check availability at the decision cutoff, quality, effective support, setup and time window separately for pressure and the regional channel.
+  - Keep velocity, regional saturation, delivery and uptake distinct. Do not label an individual as hypoxic from a proxy, a prediction, a theorem or pressure alone.
+  - Exclude overlapping source roots from independent comparisons. Verify lineage of prior fitting, including labels and derived variables.
+  - A pair passing the screen still requires review for selection, common physiology, timing bias, confounding and measurement validity.
+alternatives:
+  - local_perfusion_or_extraction_change
+  - pressure_proxy_or_hidden_delay
+  - posture_carbon_dioxide_or_vessel_caliber
+  - probe_motion_or_quality_change
+  - common_source_or_fit_leakage
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  reviewer_required: true
+  hypoxia_established: false
+  statistical_independence_established: false

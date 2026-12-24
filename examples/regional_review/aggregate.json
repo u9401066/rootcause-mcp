@@ -1,0 +1,50 @@
+{
+  "brain_oxygen_measured": false,
+  "clinical_validation": false,
+  "manifest_sha256": "eefe0a32e829bd45cc80359f41e94da17135af37d95d63810da1ab2684b0c0d9",
+  "plan_sha256": "f909ecb76b6084bff440897c9abb1cec227de6a7300911f47abc3ce897e9bc85",
+  "pressure": {
+    "mae_mmHg": {
+      "last": [
+        3.5041740499346603,
+        4.266963897619677
+      ],
+      "mean3": [
+        3.561827592877754,
+        4.031013729104884
+      ],
+      "median3": [
+        3.5935382462531797,
+        4.069627731395823
+      ]
+    },
+    "origins": 1705,
+    "possible_origins": 1727,
+    "scored_records": 31,
+    "target_seconds": [
+      12,
+      24
+    ],
+    "valid_windows": 1843,
+    "windows": 1851
+  },
+  "records": 31,
+  "schema": "regional-result/v1",
+  "scope": "external-aggregate-only",
+  "velocity": {
+    "near": {
+      "bilateral_pairs": 330,
+      "discordant_pairs": 14,
+      "pressure_pairs": 338,
+      "records_with_bilateral_pair": 30,
+      "records_with_discordance": 11
+    },
+    "other": {
+      "bilateral_pairs": 1311,
+      "discordant_pairs": 94,
+      "pressure_pairs": 1367,
+      "records_with_bilateral_pair": 30,
+      "records_with_discordance": 24
+    }
+  }
+}

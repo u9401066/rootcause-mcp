@@ -24,7 +24,7 @@ flowchart LR
     N1["Session"] --> N2["Source manifest"] --> N3["Evidence"]
     N3 --> N4["Hypotheses"]
     N1 --> N5["Review state"]
-    P["Observation protocol"] -.->|Questions only| N5
+    P["Signal and timing protocols"] -.->|Questions only| N5
 ```
 
 **How to inspect a session**
@@ -166,6 +166,7 @@ undocumented facade action.
 - `clinical://protocols/passive-pressure-review` [Review a passive breath](../examples/passive_pressure_review/README.md) for patient-side volume, paired holds, flow and the provenance of the esophageal swing.
 - `clinical://protocols/oxygen-demand-review` [Review gas windows, supply constraints and extra-water lineage](../examples/oxygen_demand_review/README.md)
 - `clinical://protocols/device-window-review` [Check pulse display support and timed bag collection](../examples/device_window_review/README.md)
+- `clinical://protocols/regional-review` [Check pressure and regional signal clocks, proxy limits and overlap with training sources](../examples/regional_review/README.md). Includes a separate aggregate study of public recordings.
 - `clinical://templates/anesthesia-mm-rca-report-template`: Anesthesia M&M Markdown template.
 - `clinical://templates/near-miss-adverse-event-rca-template`: Near-miss & barrier failure template.
 - `clinical://domains/*`: Non-normative retrospective DDx prompts; never active-care

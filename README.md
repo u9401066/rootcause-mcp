@@ -24,7 +24,7 @@
 flowchart LR
     N1["Host agent"] --> N2["Source inventory"] --> N3["Evidence records"]
     P["Domain playbook"] -.->|Review prompts| N4["Hypotheses"]
-    Q["Source and passive breath checks"] -.->|Check acquisition lineage| N2
+    Q["Source, breathing and regional signal checks"] -.->|Check acquisition lineage| N2
     N3 --> N4
     N3 --> N5["Cause analysis"]
     N4 --> N6["Review report"]
@@ -506,7 +506,7 @@ skipping them:
 
 Inspect domain knowledge and case states with **0 tool call overhead**:
 
-- **Static Protocol & Template URIs** (25 resources in this checkout):
+- **Static Protocol & Template URIs** (26 resources in this checkout):
   - `clinical://contracts/case-input-manifest`: canonical multi-source handoff schema.
   - `clinical://contracts/case-analysis-report`: canonical standardized output schema.
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 4-Tier backward causal reasoning SOP.
@@ -516,6 +516,7 @@ Inspect domain knowledge and case states with **0 tool call overhead**:
   - `clinical://protocols/passive-pressure-review` [Review a passive breath](examples/passive_pressure_review/README.md) for patient-side volume, paired holds, flow and the provenance of the esophageal swing.
   - `clinical://protocols/oxygen-demand-review` [Review gas windows, supply constraints and extra-water lineage](examples/oxygen_demand_review/README.md)
   - `clinical://protocols/device-window-review` [Check pulse display support and timed bag collection](examples/device_window_review/README.md)
+  - `clinical://protocols/regional-review` [Check pressure and regional signal clocks, proxy limits and overlap with training sources](examples/regional_review/README.md). Includes a separate aggregate study of public recordings.
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss and adverse-event barrier-analysis protocol.
   - `clinical://protocols/timeline-patterns`: Source-faithful temporal-pattern definitions.
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown report template.

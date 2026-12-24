@@ -1,0 +1,32 @@
+{
+  "scope": "synthetic",
+  "as_of_ms": 36000,
+  "fit_roots": [11],
+  "fit_lineage_complete": true,
+  "pressure": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [1],
+    "lineage_complete": true,
+    "start_ms": 24000,
+    "observed_ms": 36000,
+    "available_ms": 36000,
+    "kind": "mean_pressure",
+    "quality_accepted": true,
+    "effective_support_known": true
+  },
+  "regional": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [2],
+    "lineage_complete": true,
+    "start_ms": 24000,
+    "observed_ms": 36000,
+    "available_ms": 36000,
+    "kind": "tcd_velocity",
+    "quality_accepted": true,
+    "effective_support_known": true
+  }
+}

@@ -24,7 +24,7 @@
 flowchart LR
     N1["宿主代理"] --> N2["來源清單"] --> N3["證據紀錄"]
     P["領域手冊"] -.->|審核問題| N4["鑑別假說"]
-    Q["查證規則與被動呼吸量測前提"] -.->|核對獨立來源| N2
+    Q["來源、呼吸與區域量測審查"] -.->|核對獨立來源| N2
     N3 --> N4
     N3 --> N5["事件原因分析"]
     N4 --> N6["審查報告"]
@@ -480,7 +480,7 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
 
 無須消耗 Tool Call 即可即時讀取專業臨床協議與案例狀態：
 
-- **靜態協議與範本 URI**（本版共 25 個 resources）：
+- **靜態協議與範本 URI**（本版共 26 個 resources）：
   - `clinical://contracts/case-input-manifest`: canonical 多來源交接 schema。
   - `clinical://contracts/case-analysis-report`: canonical 標準化輸出 schema。
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 麻醉專科 4-Tier 倒推因果推理 SOP。
@@ -490,6 +490,7 @@ RootCause MCP 深度整合 MCP SDK 2.3 完整原生功能，提供極致的 Agen
   - `clinical://protocols/passive-pressure-review` [被動呼吸量測審閱](examples/passive_pressure_review/README.md)分開核對總力學、流阻和肺與胸壁的分配，同步保留共用誤差。
   - `clinical://protocols/oxygen-demand-review` [配對耗氧、供應限制與額外水量的來源審閱](examples/oxygen_demand_review/README.md)
   - `clinical://protocols/device-window-review` [審查指端血氧、尿袋讀值與量測時間窗](examples/device_window_review/README.md)
+  - `clinical://protocols/regional-review` [檢查腦部量測、血壓時窗、代理量與訓練來源重疊](examples/regional_review/README.md)，另有獨立公開資料的彙總驗證。
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss 與 adverse-event 屏障分析 protocol。
   - `clinical://protocols/timeline-patterns`: 保留來源時間精度的 temporal-pattern 定義。
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown 報告範本。
