@@ -1,0 +1,21 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Which delayed device reports were available at cutoff and what exactly was measured?
+scope: Synthetic source metadata only. No patient values, probabilities, case writes or calibration.
+required_checks:
+  - Require an available calibrated peripheral display with a readable pulse. Arterial saturation cannot supply a missing display.
+  - Check that a reference has a separate source and matches the effective support of the display, including transport and averaging.
+  - Time the collection at the bag. Include every emptying, rule out leaks and other fluids, and document the weight basis separately.
+  - A bag rate is not simultaneous renal production. A dry bag does not establish anuria.
+  - Check line inventory, outlet patency and transport delay independently of bag arithmetic.
+alternatives:
+  - signal_loss_or_local_flow_change
+  - common_source_or_misaligned_sampling
+  - retained_drainage_or_collection_error
+  - altered_filtration_or_reabsorption
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  reviewer_required: true

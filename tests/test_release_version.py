@@ -44,7 +44,7 @@ def test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned() -> None:
     } == {"all": 46, "clinical": 25, "rca": 24, "condensed": 8}
 
     resources = get_static_resources()
-    assert len(resources) == 24
+    assert len(resources) == 25
     assert len(get_resource_templates()) == 4
     assert len(get_all_prompts()) == 5
 

@@ -9,6 +9,10 @@ if [[ ${1:-} == --observation-review ]]; then
     exec uv run --locked --extra dev pytest -q --tb=short -s -o addopts= \
         tests/test_cardiovascular_observation_review.py::test_read_only_shortlist
 fi
+if [[ ${1:-} == --device-review-stdin ]]; then
+    export ROOTCAUSE_CONFIG_DIR="$PWD/config"
+    exec uv run --locked --extra dev python -m examples.device_window_review.review
+fi
 if [[ ${1:-} == --oxygen-review-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.oxygen_demand_review.review
@@ -34,7 +38,7 @@ while read -r name; do
     esac
     case "$name" in
         tests/test_release_version.py)
-            if changed '^config/protocols/(cardiovascular_observation_review|observation_timing_review|passive_pressure_review|oxygen_demand_review)[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
+            if changed '^config/protocols/(cardiovascular_observation_review|observation_timing_review|passive_pressure_review|oxygen_demand_review|device_window_review)[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
                 tests+=("$name::test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned")
             else
                 tests+=("$name")
@@ -76,6 +80,10 @@ if changed '^(config/protocols/oxygen_demand_review[.]yaml|examples/oxygen_deman
     ! changed '^tests/test_oxygen_demand_review[.]py$'; then
     tests+=(tests/test_oxygen_demand_review.py)
 fi
+if changed '^(config/protocols/device_window_review[.]yaml|examples/device_window_review/(review[.]py|synthetic[.]json)|examples/observation_timing_review/review[.]py)$' &&
+    ! changed '^tests/test_device_window_review[.]py$'; then
+    tests+=(tests/test_device_window_review.py)
+fi
 if (( ${#tests[@]} )); then
-    uv run --locked --extra dev pytest -q --tb=short -o addopts= "${tests[@]}"
+    uv run --locked --extra dev python -m pytest -q --tb=short -o addopts= "${tests[@]}"
 fi

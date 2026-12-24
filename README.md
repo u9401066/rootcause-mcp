@@ -506,7 +506,7 @@ skipping them:
 
 Inspect domain knowledge and case states with **0 tool call overhead**:
 
-- **Static Protocol & Template URIs** (24 resources in this checkout):
+- **Static Protocol & Template URIs** (25 resources in this checkout):
   - `clinical://contracts/case-input-manifest`: canonical multi-source handoff schema.
   - `clinical://contracts/case-analysis-report`: canonical standardized output schema.
   - `clinical://protocols/anesthesia-mm-rca-protocol`: 4-Tier backward causal reasoning SOP.
@@ -515,6 +515,7 @@ Inspect domain knowledge and case states with **0 tool call overhead**:
   - `clinical://protocols/observation-timing-review` [Review clock channels](examples/observation_timing_review/README.md) for shared acquisition, setup, precision and availability before a synthetic comparison.
   - `clinical://protocols/passive-pressure-review` [Review a passive breath](examples/passive_pressure_review/README.md) for patient-side volume, paired holds, flow and the provenance of the esophageal swing.
   - `clinical://protocols/oxygen-demand-review` [Review gas windows, supply constraints and extra-water lineage](examples/oxygen_demand_review/README.md)
+  - `clinical://protocols/device-window-review` [Check pulse display support and timed bag collection](examples/device_window_review/README.md)
   - `clinical://protocols/non-death-adverse-event-protocol`: Near-miss and adverse-event barrier-analysis protocol.
   - `clinical://protocols/timeline-patterns`: Source-faithful temporal-pattern definitions.
   - `clinical://templates/anesthesia-mm-rca-report-template`: Markdown report template.

@@ -1,0 +1,62 @@
+{
+  "scope": "synthetic",
+  "as_of_ms": 36000,
+  "finger": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [
+      1
+    ],
+    "lineage_complete": true,
+    "observed_ms": 35000,
+    "available_ms": 36000,
+    "kind": "pulse_display",
+    "readable": true,
+    "calibrated": true,
+    "support_known": false
+  },
+  "reference": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [
+      2
+    ],
+    "lineage_complete": true,
+    "observed_ms": 32000,
+    "available_ms": 36000,
+    "kind": "arterial_reference",
+    "matches_effective_window": false
+  },
+  "bag": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [
+      3
+    ],
+    "lineage_complete": true,
+    "observed_ms": 35000,
+    "available_ms": 36000,
+    "kind": "bag_collection",
+    "start_ms": 0,
+    "removals_complete": true,
+    "collection_complete": true,
+    "uncontaminated": true,
+    "line_history_known": false,
+    "patency_confirmed": null
+  },
+  "weight": {
+    "path": 1,
+    "epoch": 1,
+    "state": "recorded",
+    "roots": [
+      4
+    ],
+    "lineage_complete": true,
+    "observed_ms": 0,
+    "available_ms": 0,
+    "kind": "documented_weight"
+  }
+}
