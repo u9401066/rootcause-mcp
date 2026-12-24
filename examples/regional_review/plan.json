@@ -1,0 +1,23 @@
+{
+  "schema": "regional-study/v1",
+  "target": "External stress test of short-window pressure baselines and the information lost in a pressure-only summary.",
+  "source": "Novak V, Mendez L (2020). Cerebral Vasoregulation in Diabetes, PhysioNet 1.0.0. RRID:SCR_007345.",
+  "doi": "https://doi.org/10.13026/m40k-4758",
+  "license": "CC-BY-4.0",
+  "url": "https://physionet.org/files/cerebral-vasoreg-diabetes/1.0.0/",
+  "manifest_sha256": "eefe0a32e829bd45cc80359f41e94da17135af37d95d63810da1ab2684b0c0d9",
+  "selection": "All 31 Sit-to-stand records in Data/Labview/Converted. One record per source file pair. No demographic selection. Verify WFDB headers and data against SHA256SUMS.txt. Fail on missing records.",
+  "time": "First 60 complete, non-overlapping 12 s windows from recording start. For shorter records retain only complete windows. No interpolation, epoch or posture inferred. Keep the original time grid.",
+  "pressure": "Arithmetic mean of 12000 calibrated abp samples per window at 1000 Hz. Exclude a window for WFDB missing value, any reading outside [20,260] mmHg or p95 minus p05 below 5 mmHg. Percentiles use zero-based sorted positions floor(p*N).",
+  "pressure_task": "Complete valid runs t-2 through t+2 only. At t forecast single window means t+1 and t+2 separately. Equal-weight mean over records of each record's mean absolute error in mmHg. Descriptive overlapping runs, no independent-window inference.",
+  "models": {
+    "last": "t",
+    "mean3": "arithmetic mean of t-2, t-1, t",
+    "median3": "median of t-2, t-1, t",
+    "weighted3_external_only": "0.2 * (t-2) + 0.3 * (t-1) + 0.5 * t"
+  },
+  "proxy": "mcal and mcar within-channel ratios only. Each window must be free of WFDB missing values and have positive mean and p05, with p95 minus p05 at least 1 percent of mean. No absolute TCD scale claim.",
+  "proxy_task": "At eligible pressure origins, compare t to t+2 when both windows have two valid TCD channels. Near pressure is an absolute difference <=1 mmHg. Count same-direction bilateral changes >=10 percent relative to t and qualifying records. Also report the complementary pressure pairs. Null point forecast of unchanged bilateral velocities at near pressure fails on one such pair. This is a descriptive counterexample, not a test of statistical independence.",
+  "limits": "Thresholds are research design choices. Unknown channel delay, probe motion, CO2, posture and artifacts can change the association. No time-of-report, oxygen uptake, hypoxia, treatment, clinical model validation, calibration or causal claim. No fitting or tuning using this dataset.",
+  "retention": "Persist only pooled counts, errors, source hashes and protocol. Do not export raw observations, identifiers or record summaries."
+}
