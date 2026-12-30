@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic",
+  "as_of_s": 12,
+  "basis": "synchronized_same_site_piecewise_constant",
+  "pressure_edges_s": [0, 6, 12],
+  "flow_edges_s": [0, 6, 12],
+  "delta_pressure_mmhg": [90, 70],
+  "flow_l_min": [7, 3],
+  "pressure_available_s": 12,
+  "flow_available_s": 12,
+  "reference_available_s": 12,
+  "lineage_complete": true,
+  "pressure_roots": [1],
+  "flow_roots": [2],
+  "reference_roots": [1, 2],
+  "reference_kind": "measured_hydraulic_power",
+  "reference_edges_s": [0, 6, 12]
+}

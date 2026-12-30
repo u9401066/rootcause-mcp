@@ -1,0 +1,18 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Do pressure difference and flow share a physical support, and can a separate power reference be reviewed?
+scope: Synthetic synchronized intervals and lineage only. No case, observation or calibration writes.
+required_checks:
+  - Require common piecewise-constant support, site, sign convention and units. Means cannot determine covariance.
+  - Verify availability of both inputs by the cutoff. Missing values are not zero.
+  - Distinguish the ability to calculate pressure work from reference eligibility.
+  - Check timing and acquisition roots. A recomputation or shared source cannot supply independent validation.
+  - Review shared injury, physiology, treatment, selection, instrumentation, lag and calibration even for distinct roots.
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  clinical_validation: false
+  reviewer_required: true
+  statistical_independence_established: false
