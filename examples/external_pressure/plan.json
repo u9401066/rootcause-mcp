@@ -1,0 +1,17 @@
+{
+  "schema": "pressure-external/v1",
+  "purpose": "Blind external evaluation of frozen one- and two-window estimates of a future arterial channel mean. No training, model selection or tuning on this cohort.",
+  "release": "MGH/MF Waveform Database 1.0.0, PhysioNet, RRID:SCR_007345",
+  "doi": "https://doi.org/10.13026/C26K5Q",
+  "license": "Open Data Commons Attribution License v1.0",
+  "base": "https://physionet.org/files/mghdb/1.0.0/",
+  "manifest_sha256": "465c93e34c69db1213822625f3c854c4c52c03dac0156e3ec89e9da3f0409705",
+  "records_sha256": "98c4d009faa1657e7d7fcc7bb5209ffe570779101039ed5a5c6a1b0f162bb4e0",
+  "population": "250 source patient recordings from Massachusetts General Hospital. Verify one unique record code per RECORDS line. Select first 40 in ascending SHA256(ASCII('r15:' + code)) order; no replacement or selection by signal quality. Require every selected header and data checksum; fail on missing files or duplicate payloads.",
+  "split": "All selected records are held out as whole units. Development uses other sources including R13 PhysioNet Cerebral Vasoregulation in Diabetes v1.0.0. Distinct recruitment and data releases; cross-source personal identity linkage is neither performed nor guaranteed.",
+  "time": "First 60 complete non-overlapping 12 s windows from recording start at 360 Hz. No interpolation, shifting, report-time inference, treatment state or calibration annotation. Keep missing windows on the time grid.",
+  "channel": "Unique WFDB ART or ABP in mmHg, calibrated physical arithmetic mean. Reject missing, ambiguous or improperly scaled pressure channels as unassessable records. No PAP, ICP, CVP or alternate inference. Support format 212, signed 12-bit samples, -2048 missing.",
+  "quality": "Invalid window if any missing sample, any calibrated sample outside [20,260] mmHg or p95 minus p05 below 5 mmHg, using zero-based sorted positions floor(p*N). Descriptive research filters copied from R13. No proof of absence of artifact or verified leveling.",
+  "task": "Only consecutive valid t-2 through t+2. Forecast t+1 and t+2 separately using t-2,t-1,t only. No gap bridging. Retain empty groups in coverage, drop them from denominators of scores only. Weight eligible records equally after averaging within record. No independent-window inference.",
+  "boundary": "Emit aggregates only. Not a demonstration of real-time feasibility, calibrated clinical accuracy, regional oxygen delivery, causal attribution, intervention effects or cerebral hypoxia. Do not send raw data to agents."
+}
