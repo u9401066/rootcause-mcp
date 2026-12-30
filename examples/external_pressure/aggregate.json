@@ -1,0 +1,31 @@
+{
+  "clinical_validation": false,
+  "cross_source_person_linkage": false,
+  "license": "ODC-By-1.0",
+  "manifest_sha256": "465c93e34c69db1213822625f3c854c4c52c03dac0156e3ec89e9da3f0409705",
+  "origins": 814,
+  "plan_sha256": "3cb0d050fad757ee7b7ac689f78cdfe491a3c1bfc175045c698dd874d9750219",
+  "possible_origins": 1848,
+  "records_sha256": "98c4d009faa1657e7d7fcc7bb5209ffe570779101039ed5a5c6a1b0f162bb4e0",
+  "report_times_known": false,
+  "sample_hz": 360,
+  "schema": "external-pressure-coverage/v1",
+  "scored_records": 26,
+  "selected_payloads_sha256": "89dca0ef8b43d331d2d3715411407f633d77f1f471edbd70f4ab7f084a093320",
+  "selected_records": 40,
+  "source": "https://doi.org/10.13026/C26K5Q",
+  "target_seconds": [
+    12,
+    24
+  ],
+  "unique_record_keys": 40,
+  "window_quality": {
+    "accepted": 979,
+    "low_variation": 21,
+    "outside_range": 980
+  },
+  "window_seconds": 12,
+  "windows": 1980,
+  "with_arterial_channel": 33,
+  "without_unambiguous_channel": 7
+}

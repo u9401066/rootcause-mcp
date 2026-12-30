@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${1:-} == --external-pressure ]]; then
+    shift
+    exec uv run --locked --extra dev python -I examples/external_pressure/study.py "$@"
+fi
 if [[ ${1:-} == --regional-review-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.regional_review.review
@@ -99,6 +103,10 @@ fi
 if changed '^examples/regional_review/(study[.]py|plan[.]json|aggregate[.]json)$' &&
     ! changed '^tests/test_regional_study[.]py$'; then
     tests+=(tests/test_regional_study.py)
+fi
+if changed '^examples/external_pressure/(study[.]py|plan[.]json|aggregate[.]json)$' &&
+    ! changed '^tests/test_external_pressure[.]py$'; then
+    tests+=(tests/test_external_pressure.py)
 fi
 if (( ${#tests[@]} )); then
     uv run --locked --extra dev python -m pytest -q --tb=short -o addopts= "${tests[@]}"
