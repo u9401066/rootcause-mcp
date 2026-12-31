@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${1:-} == --oxygen-mechanism-stdin ]]; then
+    export ROOTCAUSE_CONFIG_DIR="$PWD/config"
+    exec uv run --locked --extra dev python -m examples.oxygen_review.review
+fi
 if [[ ${1:-} == --power-review-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.power_review.review
@@ -54,7 +58,7 @@ while read -r name; do
     esac
     case "$name" in
         tests/test_release_version.py)
-            if changed '^config/protocols/(cardiovascular_observation_review|observation_timing_review|passive_pressure_review|oxygen_demand_review|device_window_review|regional_review|power_review)[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
+            if changed '^config/protocols/(cardiovascular_observation_review|observation_timing_review|passive_pressure_review|oxygen_demand_review|device_window_review|regional_review|power_review|oxygen_review)[.]yaml$' && ! changed '^(src/|pyproject[.]toml$)'; then
                 tests+=("$name::test_release_snapshot_catalog_counts_and_domain_docs_stay_aligned")
             else
                 tests+=("$name")
@@ -111,6 +115,10 @@ fi
 if changed '^(examples/power_review/(review[.]py|synthetic[.]json)|config/protocols/power_review[.]yaml)$' &&
     ! changed '^tests/test_power_review[.]py$'; then
     tests+=(tests/test_power_review.py)
+fi
+if changed '^(examples/oxygen_review/(review[.]py|synthetic[.]json)|config/protocols/oxygen_review[.]yaml|examples/observation_timing_review/review[.]py)$' &&
+    ! changed '^tests/test_oxygen_review[.]py$'; then
+    tests+=(tests/test_oxygen_review.py)
 fi
 if changed '^examples/external_pressure/(study[.]py|plan[.]json|aggregate[.]json)$' &&
     ! changed '^tests/test_external_pressure[.]py$'; then

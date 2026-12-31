@@ -167,6 +167,7 @@ undocumented facade action.
 - `clinical://protocols/oxygen-demand-review` [Review gas windows, supply constraints and extra-water lineage](../examples/oxygen_demand_review/README.md)
 - `clinical://protocols/device-window-review` [Check pulse display support and timed bag collection](../examples/device_window_review/README.md)
 - `clinical://protocols/regional-review` [Check pressure and regional signal clocks, proxy limits and overlap with training sources](../examples/regional_review/README.md). Includes a separate aggregate study of public recordings.
+- `clinical://protocols/oxygen-review` [Audit evidence for low flow, hypoventilation, admixture and sensor discordance](../examples/oxygen_review/README.md)
 - `clinical://protocols/power-review` [Separate paired inputs from a power reference](../examples/power_review/README.md). See the [MGH/MF holdout](../examples/external_pressure/README.md) for the separate pressure forecast task.
 - `clinical://templates/anesthesia-mm-rca-report-template`: Anesthesia M&M Markdown template.
 - `clinical://templates/near-miss-adverse-event-rca-template`: Near-miss & barrier failure template.

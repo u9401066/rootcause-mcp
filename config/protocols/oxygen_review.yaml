@@ -1,0 +1,18 @@
+schema_version: "1.0"
+status: read_only_synthetic_design_review
+question: Which paired changes could distinguish common oxygen transport and measurement patterns?
+scope: Synthetic matched changes in predeclared units only. No patient ingestion or causal scoring.
+required_checks:
+  - Preserve unobserved channels. Do not replace oxygen content with pulse oximetry or pressure.
+  - Check sample and release times, reference intervals, instrument resolution, calibration roots and derived observations before comparison.
+  - Compare only aligned baseline-to-current changes. Test several patterns without selecting a diagnosis.
+  - Prioritize missing channels shared by several unresolved patterns. No expected clinical utility is implied.
+  - Effective admixture has alternative explanations. Separate model perturbations from independent observations.
+decision_boundary:
+  case_state: PRELIMINARY
+  evidence_added: false
+  eligible_for_calibration: false
+  clinical_causality_established: false
+  clinical_validation: false
+  reviewer_required: true
+  statistical_independence_established: false

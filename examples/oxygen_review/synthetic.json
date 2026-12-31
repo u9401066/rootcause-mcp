@@ -1,0 +1,12 @@
+{
+  "scope": "synthetic",
+  "as_of_s": 300,
+  "lineage_complete": true,
+  "fit_roots": ["sim"],
+  "observations": {
+    "flow_l_min": {"value": 2.7, "baseline_value": 4.3, "resolution": 0.2, "at_s": 298, "baseline_at_s": 0, "available_s": 300, "roots": ["flow"], "kind": "measured"},
+    "arterial_ml_dl": {"value": 18.0, "baseline_value": 18.1, "resolution": 0.2, "at_s": 298, "baseline_at_s": 0, "available_s": 300, "roots": ["abg"], "kind": "measured"},
+    "lung_water_ml": {"value": 580, "at_s": 298, "available_s": 300, "roots": ["sim"], "kind": "prediction"},
+    "spo2_pct": {"value": 98, "at_s": 298, "available_s": 300, "roots": ["sim"], "kind": "recomputed"}
+  }
+}
