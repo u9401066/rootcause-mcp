@@ -45,6 +45,8 @@ LIMITS = {
     "lung_water_ml": 20000,
     "spo2_pct": 100,
     "pi_pct": 100,
+    "va_q_ratio": 1000,
+    "bypass_fraction": 1,
 }
 # 0 means within caller-supplied resolution. These patterns intentionally overlap.
 PATTERNS = {
@@ -75,6 +77,8 @@ class Observation(BaseModel):
     baseline_at_s: Clock | None = None
     available_s: Clock | None = None
     roots: Roots | None = None
+    sample_id: Root | None = None
+    baseline_sample_id: Root | None = None
     kind: Literal["prediction", "recomputed", "measured", "unknown"] = "unknown"
 
     @model_validator(mode="after")
@@ -87,6 +91,14 @@ class Observation(BaseModel):
         if self.roots and len(set(map(str, self.roots))) != len(self.roots):
             raise ValueError("Repeated acquisition")
         return self
+
+    def lineage(self) -> set[tuple[str, str]]:
+        sources = {("root", str(key)) for key in self.roots or []}
+        return sources | {
+            ("sample", str(key))
+            for key in (self.sample_id, self.baseline_sample_id)
+            if key is not None
+        }
 
     def change(self) -> int:
         if self.value is None or self.baseline_value is None or self.resolution is None:
@@ -133,6 +145,10 @@ class Request(BaseModel):
             reasons.append("pair_incomplete")
         if not (self.lineage_complete and v.roots and self.fit_roots is not None):
             reasons.append("lineage_incomplete")
+        if (v.sample_id is None) != (v.baseline_sample_id is None):
+            reasons.append("sample_id_incomplete")
+        elif v.sample_id is not None and str(v.sample_id) == str(v.baseline_sample_id):
+            reasons.append("repeated_sample")
         if set(map(str, v.roots or [])).intersection(map(str, self.fit_roots or [])):
             reasons.append("used_for_fit")
         return reasons
@@ -149,9 +165,7 @@ def check_support(
         # The same pulse sensor normally supplies PI and SpO2 as one observation stream.
         if {left, right} == {"spo2_pct", "pi_pct"}:
             continue
-        if set(map(str, known[left].roots or [])).intersection(
-            map(str, known[right].roots or [])
-        ):
+        if known[left].lineage() & known[right].lineage():
             for k in (left, right):
                 if "shared_source" not in missing.setdefault(k, []):
                     missing[k].append("shared_source")
@@ -176,6 +190,50 @@ def check_support(
                 break
 
 
+def shared_groups(observations: dict[str, Observation]) -> list[list[str]]:
+    """Report direct and transitive acquisition dependencies without exposing source IDs."""
+    groups: list[tuple[set[tuple[str, str]], set[str]]] = []
+    for name, item in observations.items():
+        lineage, names = item.lineage(), {name}
+        for i in reversed(range(len(groups))):
+            sources, members = groups[i]
+            if sources & lineage:
+                lineage.update(sources)
+                names.update(members)
+                groups.pop(i)
+        groups.append((lineage, names))
+    return sorted(sorted(names) for _, names in groups if len(names) > 1)
+
+
+def regional_contrast(q: Request, problems: dict[str, list[str]]) -> Document:
+    """Additional paired measurements may characterize directions, never a unique cause."""
+    keys = (
+        "va_q_ratio",
+        "bypass_fraction",
+        "arterial_ml_dl",
+        "venous_ml_dl",
+        "fio2_fraction",
+    )
+    missing = {k: problems[k] for k in keys if k in problems}
+    known = {k: q.observations[k] for k in keys if k not in missing}
+    check_support("regional", known, missing)
+    if missing:
+        return {"status": "unresolved", "missing": missing}
+    changed = {key: o.change() for key, o in known.items()}
+    if (
+        changed["fio2_fraction"]
+        or changed["venous_ml_dl"]
+        or changed["arterial_ml_dl"] != -1
+    ):
+        return {"status": "contrast_not_matched", "missing": {}}
+    observed = []
+    if changed["va_q_ratio"] == -1:
+        observed.append("low_vq")
+    if changed["bypass_fraction"] == 1:
+        observed.append("bypass")
+    return {"status": "paired_changes", "patterns": observed, "missing": {}}
+
+
 def screen(q: Request) -> Document:
     problems = {k: reasons for k in LIMITS if (reasons := q.blockers(k))}
     hypotheses = {}
@@ -194,6 +252,11 @@ def screen(q: Request) -> Document:
                 else "pattern_absent"
             )
         hypotheses[name] = {"status": status, "missing": missing}
+    regional = regional_contrast(q, problems)
+    if {"va_q_ratio", "bypass_fraction"} & q.observations.keys():
+        # Count a channel once per pattern, regardless of how many aliases the host supplied.
+        hypotheses["regional"] = regional
+        need.update(regional["missing"].keys())
     gaps = sorted(
         {
             reason
@@ -208,6 +271,8 @@ def screen(q: Request) -> Document:
         **BOUNDARY,
         "evidence_refs": [URI],
         "hypotheses": hypotheses,
+        "unresolved_alternatives": ["low_vq", "bypass"],
+        "shared_source_groups": shared_groups(q.observations),
         "gaps": gaps,
         "next_observation": priority[0] if priority else None,
         "tied_observations": priority,

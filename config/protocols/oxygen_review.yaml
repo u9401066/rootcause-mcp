@@ -8,6 +8,8 @@ required_checks:
   - Compare only aligned baseline-to-current changes. Test several patterns without selecting a diagnosis.
   - Prioritize missing channels shared by several unresolved patterns. No expected clinical utility is implied.
   - Effective admixture has alternative explanations. Separate model perturbations from independent observations.
+  - One aliased sample cannot supply a second reference. Track shared acquisition groups across hypotheses.
+  - A common arterial outlet can reflect low ventilation relative to flow, bypass, or both. Keep competing causes open even with paired changes.
 decision_boundary:
   case_state: PRELIMINARY
   evidence_added: false

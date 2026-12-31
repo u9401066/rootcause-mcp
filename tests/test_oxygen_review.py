@@ -150,3 +150,62 @@ def test_invalid_metadata_and_missing_ancestry():
             run(**patch)
     with pytest.raises(ValueError):
         parse(b'{"scope":"synthetic","as_of_s":1,"as_of_s":2,"observations":{}}')
+
+
+def test_regional_replay_cannot_count_a_relabelled_sample_or_recomputation():
+    r = run(**json.loads(EXAMPLE.with_name("regional.json").read_bytes()))
+    assert r["hypotheses"]["regional"]["status"] == "unresolved"
+    assert {"shared_source", "derived_reference", "used_for_fit"} <= set(r["gaps"])
+    assert r["shared_source_groups"] == [
+        ["arterial_ml_dl", "venous_ml_dl"],
+        ["bypass_fraction", "va_q_ratio"],
+    ]
+    assert r["unresolved_alternatives"] == ["low_vq", "bypass"]
+    rows = channels()
+    rows["flow_l_min"].update(sample_id="14", baseline_sample_id=14)
+    assert "repeated_sample" in run(observations=rows)["gaps"]
+    rows["flow_l_min"].update(sample_id=None)
+    assert "sample_id_incomplete" in run(observations=rows)["gaps"]
+
+
+def test_shared_channels_form_one_connected_group_without_exposing_acquisition_ids():
+    obs = {
+        "bypass_fraction": {"roots": ["raw"]},
+        "va_q_ratio": {"roots": ["other"]},
+        "fio2_fraction": {"roots": ["raw", "other"]},
+    }
+    out = run(observations=obs)
+    assert out["shared_source_groups"] == [
+        ["bypass_fraction", "fio2_fraction", "va_q_ratio"]
+    ]
+    assert all(token not in json.dumps(out) for token in ('"raw"', '"other"'))
+
+
+@pytest.mark.parametrize(
+    "va,bypass,patterns",
+    [(0.5, 0.1, ["low_vq"]), (0.8, 0.2, ["bypass"]), (0.5, 0.2, ["low_vq", "bypass"])],
+)
+def test_distinct_matched_patterns_cannot_establish_a_cause(va, bypass, patterns):
+    rows = channels()
+    rows["va_q_ratio"] = rows["flow_l_min"] | {
+        "roots": ["zone"],
+        "value": va,
+        "baseline_value": 0.8,
+    }
+    rows["bypass_fraction"] = rows["flow_l_min"] | {
+        "roots": ["bypass"],
+        "value": bypass,
+        "baseline_value": 0.1,
+    }
+    out = run(observations=rows)
+    region = out["hypotheses"]["regional"]
+    assert region["status"] == "paired_changes" and region["patterns"] == patterns
+    assert out["unresolved_alternatives"] == ["low_vq", "bypass"]
+    rows["fio2_fraction"]["value"] = 0.9
+    assert (
+        run(observations=rows)["hypotheses"]["regional"]["status"]
+        == "contrast_not_matched"
+    )
+    rows["bypass_fraction"]["value"] = 20
+    with pytest.raises(ValueError):
+        run(observations=rows)

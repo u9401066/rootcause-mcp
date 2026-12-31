@@ -116,7 +116,7 @@ if changed '^(examples/power_review/(review[.]py|synthetic[.]json)|config/protoc
     ! changed '^tests/test_power_review[.]py$'; then
     tests+=(tests/test_power_review.py)
 fi
-if changed '^(examples/oxygen_review/(review[.]py|synthetic[.]json)|config/protocols/oxygen_review[.]yaml|examples/observation_timing_review/review[.]py)$' &&
+if changed '^(examples/oxygen_review/(review[.]py|synthetic[.]json|regional[.]json)|config/protocols/oxygen_review[.]yaml|examples/observation_timing_review/review[.]py)$' &&
     ! changed '^tests/test_oxygen_review[.]py$'; then
     tests+=(tests/test_oxygen_review.py)
 fi
