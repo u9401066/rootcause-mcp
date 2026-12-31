@@ -70,3 +70,53 @@ git hook run --to-stdin="$f" pre-commit -- --passive-review-stdin 2>&1 |
 - [Respiratory mechanics in spontaneous and assisted ventilation](https://pubmed.ncbi.nlm.nih.gov/16277736/) 說明力學與量測原理。
 - [The oesophageal balloon for respiratory monitoring](https://pubmed.ncbi.nlm.nih.gov/37197768/) 討論分隔力學、估算與實作限制。
 - [嚴重肥胖研究](https://pubmed.ncbi.nlm.nih.gov/19910329/)及[手術氣腹研究](https://pubmed.ncbi.nlm.nih.gov/25213641/)支持保留不同負荷解釋。研究條件不同，不能用來指派個人參數。
+
+## R23 同樣的額外肺水，改變分布能說明什麼？
+
+合成實驗把兩區初始間質額外水固定在合計 60 mL、肺泡水固定在合計 30 mL。每區另保留 10 mL 基礎間質水，初始蛋白濃度 2 g/dL。血漿和間質合計 169.6 g 蛋白。固定反射係數 0.7，以同一精度每 0.125 秒計算一步，共 30 秒。這裡讀取的是模型內生的區域量，與上方病人端停頓量測分開審閱。
+
+**哪兩個模擬結果共用相同假設？**
+
+```mermaid
+flowchart LR
+    P["同一通氣協定與模型"] --> D["dependent 偏向依賴區"]
+    P --> U["uniform 均分水量"]
+    P --> F["fixedCompliance 固定乾順應性"]
+    D --> M["一次配對敏感度比較"]
+    U --> M
+    F --> M
+    R["另取量測的取得紀錄"] --> Q["區域、時間與來源審閱"]
+    M --> Q
+```
+
+[合成輸入](ablation.json)的數值特別為契約測試編寫，未使用病人紀錄或模擬引擎的實測結果。要接 ClinicalRuleBench，宿主從同一版 R23 的 `runLungProfile` 兩次結果各取 `scenario`、`precision`、`seconds`、`stepSeconds`、`reflection`、`initialStores`、`summary`。將這兩份欄位分別填入 `baseline` 與 `contrast`。宿主另留程式版本和輸入摘要，確認通氣器、區域力學、壓力邊界及其餘參數一致後才填 `controls_matched=true`。工具無法從摘要反查未列出的設定。
+
+- 基準 `dependent` 兩區的額外間質水為 6 與 54 mL，肺泡水為 3 與 27 mL。第二區為依賴區。
+- 對照 `uniform` 兩區各有額外間質水 30 mL、肺泡水 15 mL。只改分布，初始間質蛋白量隨水調整以保持相同濃度。
+- 另一種對照 `fixedCompliance` 保留基準分布，只把各區使用的順應性固定為乾值。這是改動模型內的關係，無法直接當作臨床介入。
+
+**何時必須停止推論？**
+
+```mermaid
+flowchart TD
+    P["合成兩臂"] --> A{"配對、時窗、存量與殘差合格？"}
+    A -->|否| B["列出 design_gaps 並隱藏差值"]
+    A -->|是| C["只報第六次吸氣的區域容積差"]
+    R["參照取得紀錄"] --> S{"量測可用且未重用來源？"}
+    S -->|否| G["列出 reference_gaps"]
+    S -->|是| H["交人工審閱，獨立性仍待證"]
+```
+
+`model_roots` 與 `fit_roots` 須涵蓋所有上游來源，包括共同校準、轉換和擬合資料。各清單須沿用相同代碼。沒有擬合才傳空陣列，缺漏保留未知。沒有另取量測時省略 `reference`。參照必須涵蓋第六次吸氣 25,000 至 26,500 ms 的依賴區，且在截止前可得。即使標籤、時間及校準檢查通過，仍須核對量測方法、外部族群、對照條件和共同偏差。這份封包僅審查取得條件，不接收真實病人數值。
+
+<!-- demo -->
+
+```sh
+f=examples/passive_pressure_review/ablation.json
+git hook run --to-stdin="$f" pre-commit -- --lung-ablation-stdin 2>&1 |
+  jq '{simulation_contrast,dependent_inspired_delta_ml,reference_metadata,reference_gaps,evidence_added}'
+```
+
+![合成配對可比較，但用擬合訊號重算的參照無法成為獨立證據](../../docs/screenshots/lung-ablation.png)
+
+畫面中的 +30 mL 是範例依賴區兩臂的差值 160 − 130。全肺值卻由 450 降到 430 mL，顯示觀測部位會改變比較結果。參照與模擬及擬合共用訊號，又是未校準的重算值，因此不加入證據。即使配對可比較，胸壁、氣道阻力、肺泡招募及量測誤差仍是待核對的替代解釋。

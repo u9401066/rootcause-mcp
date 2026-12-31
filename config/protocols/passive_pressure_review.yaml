@@ -1,7 +1,7 @@
 schema_version: "1.0"
 status: read_only_synthetic_design_review
 question: Which recorded channels support a passive single-compartment comparison at this cutoff?
-scope: Synthetic acquisition metadata only. No active-care use, setting selection, calibration or case writes.
+scope: Synthetic acquisition metadata and paired regional lung simulations only. No active-care use, setting selection, calibration or case writes.
 required_checks:
   - Verify passive, leak-free, paired zero-flow holds, stable mechanics and a matched patient-side volume. Check total end-expiratory pressure, not a dial setting.
   - Check constant inspiratory flow and a simultaneous peak at the same port before interpreting the resistive increment. This includes equipment resistance downstream of that port.
@@ -9,6 +9,9 @@ required_checks:
   - A common transducer can support a within-port difference. Keep its shared bias when propagating measurement uncertainty.
   - No independent evidence follows from size, a calculated ratio, a second display, an algebraic proof or a simulation.
   - Oxygen saturation, expired gas fractions, arterial content and tissue stores are distinct observables.
+  - Treat matched simulated arms as one sensitivity experiment. Never count a model output, mass balance or replay as independent patient evidence.
+  - Match regional initial stores, protein, precision and ventilator protocol. Distinguish redistribution from disabling a constitutive law.
+  - Check the reference acquisition window, region, shared model and fitting sources. Disjoint reported identifiers do not establish independence.
 alternatives:
   - lung_elastance_or_recruitment
   - chest_wall_or_abdominal_load

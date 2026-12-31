@@ -195,7 +195,7 @@ def screen(request: Request) -> Payload:
     }
 
 
-async def review(request: Request) -> Payload:
+async def read_protocol() -> Payload:
     (item,) = (await read_clinical_resource(URI)).contents
     if (
         not isinstance(item, TextResourceContents)
@@ -210,6 +210,11 @@ async def review(request: Request) -> Payload:
         or protocol["decision_boundary"] != BOUNDARY
     ):
         raise ValueError("unexpected protocol")
+    return protocol
+
+
+async def review(request: Request) -> Payload:
+    protocol = await read_protocol()
     return {
         "evidence_refs": [URI],
         "time_window": {

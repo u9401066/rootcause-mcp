@@ -1,0 +1,36 @@
+{
+  "scope": "synthetic",
+  "controls_matched": true,
+  "as_of_ms": 30000,
+  "lineage_complete": true,
+  "model_roots": [1, 2],
+  "fit_roots": [3],
+  "reference": {
+    "kind": "recomputed", "region": "dependent", "roots": [2, 3],
+    "start_ms": 25000, "end_ms": 26500, "available_ms": 26800, "calibrated": false
+  },
+  "baseline": {
+    "scenario": "dependent", "precision": "float64", "seconds": 30, "stepSeconds": 0.125, "reflection": 0.7,
+    "initialStores": [
+      {"interstitialMl": 6, "alveolarMl": 3, "proteinG": 0.32},
+      {"interstitialMl": 54, "alveolarMl": 27, "proteinG": 1.28}
+    ],
+    "summary": {
+      "initialWaterMl": 90, "initialProteinG": 169.6, "tidalVolumeMl": 450,
+      "dependentTidalVolumeMl": 130, "filtrationMl": 2, "proteinLeakG": 0.04,
+      "waterResidualMl": 0, "proteinResidualG": 0, "filmResidualMg": 0
+    }
+  },
+  "contrast": {
+    "scenario": "uniform", "precision": "float64", "seconds": 30, "stepSeconds": 0.125, "reflection": 0.7,
+    "initialStores": [
+      {"interstitialMl": 30, "alveolarMl": 15, "proteinG": 0.8},
+      {"interstitialMl": 30, "alveolarMl": 15, "proteinG": 0.8}
+    ],
+    "summary": {
+      "initialWaterMl": 90, "initialProteinG": 169.6, "tidalVolumeMl": 430,
+      "dependentTidalVolumeMl": 160, "filtrationMl": 2, "proteinLeakG": 0.04,
+      "waterResidualMl": 0, "proteinResidualG": 0, "filmResidualMg": 0
+    }
+  }
+}

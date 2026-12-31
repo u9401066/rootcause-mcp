@@ -37,6 +37,10 @@ if [[ ${1:-} == --oxygen-review-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.oxygen_demand_review.review
 fi
+if [[ ${1:-} == --lung-ablation-stdin ]]; then
+    export ROOTCAUSE_CONFIG_DIR="$PWD/config"
+    exec uv run --locked --extra dev python -m examples.passive_pressure_review.ablation
+fi
 if [[ ${1:-} == --passive-review-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.passive_pressure_review.review
@@ -95,6 +99,10 @@ fi
 if changed '^(config/protocols/passive_pressure_review[.]yaml|examples/passive_pressure_review/(review[.]py|synthetic[.]json))$' &&
     ! changed '^tests/test_passive_pressure_review[.]py$'; then
     tests+=(tests/test_passive_pressure_review.py)
+fi
+if changed '^(config/protocols/passive_pressure_review[.]yaml|examples/passive_pressure_review/(ablation[.]py|ablation[.]json|review[.]py))$' &&
+    ! changed '^tests/test_lung_ablation[.]py$'; then
+    tests+=(tests/test_lung_ablation.py)
 fi
 if changed '^(config/protocols/oxygen_demand_review[.]yaml|examples/oxygen_demand_review/(review[.]py|synthetic[.]json))$' &&
     ! changed '^tests/test_oxygen_demand_review[.]py$'; then
