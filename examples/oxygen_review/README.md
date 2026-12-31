@@ -79,3 +79,42 @@ git hook run --to-stdin=examples/oxygen_review/regional.json pre-commit -- --oxy
 ![同一樣本重複和同一模型推算都不能獨立驗證分流](../../docs/screenshots/oxygen-regional.png)
 
 兩組同源欄位均保留，區域對照仍待補證。沒有建立任何個案證據。
+
+## R24　切斷一條回饋後，輸出差代表什麼？
+
+同一個模擬器的兩次運算只能回答「在這套假設下，打開這個回饋有多少差別」。兩次運算共用一個模型來源，無法驗證病人因果關係。這個檢查也無法確認是否還有其他機制，或介入前後是否存在相同的量測偏差。
+
+如何先確認兩次模擬可以配對？
+
+```mermaid
+flowchart LR
+    A["stress 基準"] --> C{"時鐘、起始值、外部排程與精度皆相同？"}
+    B["單項關閉的對照"] --> C
+    C -->|否| D["blocked，不輸出差值"]
+    C -->|是| E{"只改指定開關？"}
+    E -->|否| D
+    E -->|是| F["逐時點計算對照減基準"]
+    F --> G["單一來源，缺獨立參照"]
+```
+
+使用 `--feedback-stdin`，頂層 `scope` 限 `synthetic`，`reference` 必須是 `null`。`baseline` 的 `scenario` 為 `stress` 且三個旗標均開啟。`contrast` 按表中名稱只關閉對應的一項。兩臂的 `precision` 必須相同。呼叫端將相同格式的起始狀態、外源排程及未受測開關，分別產生 `initialSha256` 與 `protocolSha256`。後者須涵蓋三項受測開關以外的所有控制。審查只比對宣告的摘要，無法從這些欄位驗證原始資料、程式版本或每一步的控制。
+
+| 對照 | 關閉的旗標 | 保留的上游讀值 |
+| --- | --- | --- |
+| `noMetabolic` | `metabolic` | 周邊氧債 `debtMl`，mL O₂ 當量 |
+| `noBrainSignal` | `brainSignal` | 腦氧缺口 `brainDeficitMlMin`，mL O₂/min |
+| `noClearance` | `clearance` | 全血濃度 `wholeUgMl`，μg/mL，僅代表暴露 |
+
+`samples` 必須使用相同的升序唯一時點，對齊 0.25 秒步長，包含第 140 秒和第 300 秒。`seconds` 標示步末。`mapMmHg`、`outputLMin` 與 `wholeUgMl` 對應最後一步起始的壓力、心輸出量和濃度，氧債與腦氧缺口則在該步結算。差值按相同欄位、相同時點配對，不能把氧債或腦氧缺口當成本步心輸出量的即時原因。
+
+### 如何看出刺激訊號已消退？
+
+以下[手工合成樣本](feedback.json)只用來示範資料審查。`driver_seen` 在任一基準採樣點有正值時為真。若全為零，仍不能推論取樣之間沒有活動。設計不符則回傳 `null` 及 `design_gaps`。即使設計相符，也沒有病例、校準或獨立證據寫入。後續仍需獨立的量測來源與人工審查。
+
+```bash
+git hook run --to-stdin=examples/oxygen_review/feedback.json pre-commit -- --feedback-stdin 2>&1 |
+  jq '{contrast,simulation_contrast,driver,driver_seen,driver_series:[.samples[].baseline_driver],
+       output_delta_l_min,reference_gaps,evidence_added}'
+```
+
+![基準腦氧缺口由 3 回到 0，末點心輸出差為負且仍缺獨立參照](../../docs/screenshots/feedback-review.png)

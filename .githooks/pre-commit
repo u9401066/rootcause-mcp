@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+if [[ ${1:-} == --feedback-stdin ]]; then
+    export ROOTCAUSE_CONFIG_DIR="$PWD/config"
+    exec uv run --locked --extra dev python -m examples.oxygen_review.feedback
+fi
 if [[ ${1:-} == --oxygen-mechanism-stdin ]]; then
     export ROOTCAUSE_CONFIG_DIR="$PWD/config"
     exec uv run --locked --extra dev python -m examples.oxygen_review.review
@@ -131,6 +135,10 @@ fi
 if changed '^examples/external_pressure/(study[.]py|plan[.]json|aggregate[.]json)$' &&
     ! changed '^tests/test_external_pressure[.]py$'; then
     tests+=(tests/test_external_pressure.py)
+fi
+if changed '^(examples/oxygen_review/(feedback[.]py|feedback[.]json|review[.]py)|config/protocols/oxygen_review[.]yaml|examples/observation_timing_review/review[.]py)$' &&
+    ! changed '^tests/test_feedback_review[.]py$'; then
+    tests+=(tests/test_feedback_review.py)
 fi
 if (( ${#tests[@]} )); then
     uv run --locked --extra dev python -m pytest -q --tb=short -o addopts= "${tests[@]}"

@@ -1,0 +1,78 @@
+{
+  "scope": "synthetic",
+  "baseline": {
+    "scenario": "stress",
+    "precision": "float64",
+    "protocolSha256": "d9c3342eb480a6030523713112b09bcce4a92a49455cb14409cb159842a84b96",
+    "initialSha256": "18480f5a00f731041bc3a806e36155271b27e9320ddb7c4d4ea116684bb0eaa5",
+    "flags": {
+      "metabolic": true,
+      "brainSignal": true,
+      "clearance": true
+    },
+    "samples": [
+      {
+        "seconds": 90,
+        "debtMl": 12,
+        "brainDeficitMlMin": 3,
+        "wholeUgMl": 2,
+        "outputLMin": 3,
+        "mapMmHg": 42
+      },
+      {
+        "seconds": 140,
+        "debtMl": 12,
+        "brainDeficitMlMin": 0,
+        "wholeUgMl": 2,
+        "outputLMin": 4,
+        "mapMmHg": 63
+      },
+      {
+        "seconds": 300,
+        "debtMl": 12,
+        "brainDeficitMlMin": 0,
+        "wholeUgMl": 2,
+        "outputLMin": 5,
+        "mapMmHg": 85
+      }
+    ]
+  },
+  "contrast": {
+    "scenario": "noBrainSignal",
+    "precision": "float64",
+    "protocolSha256": "d9c3342eb480a6030523713112b09bcce4a92a49455cb14409cb159842a84b96",
+    "initialSha256": "18480f5a00f731041bc3a806e36155271b27e9320ddb7c4d4ea116684bb0eaa5",
+    "flags": {
+      "metabolic": true,
+      "brainSignal": false,
+      "clearance": true
+    },
+    "samples": [
+      {
+        "seconds": 90,
+        "debtMl": 12,
+        "brainDeficitMlMin": 3,
+        "wholeUgMl": 2,
+        "outputLMin": 2.875,
+        "mapMmHg": 40
+      },
+      {
+        "seconds": 140,
+        "debtMl": 12,
+        "brainDeficitMlMin": 0,
+        "wholeUgMl": 2,
+        "outputLMin": 3.875,
+        "mapMmHg": 61
+      },
+      {
+        "seconds": 300,
+        "debtMl": 12,
+        "brainDeficitMlMin": 0,
+        "wholeUgMl": 2,
+        "outputLMin": 4.875,
+        "mapMmHg": 83
+      }
+    ]
+  },
+  "reference": null
+}

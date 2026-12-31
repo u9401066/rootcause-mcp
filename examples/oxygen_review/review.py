@@ -280,7 +280,7 @@ def screen(q: Request) -> Document:
     }
 
 
-async def review(q: Request) -> Document:
+async def read_policy() -> Document:
     (resource,) = (await read_clinical_resource(URI)).contents
     if (
         not isinstance(resource, TextResourceContents)
@@ -295,6 +295,11 @@ async def review(q: Request) -> Document:
         or protocol.get("decision_boundary") != BOUNDARY
     ):
         raise ValueError("Unexpected policy")
+    return protocol
+
+
+async def review(q: Request) -> Document:
+    await read_policy()
     return screen(q)
 
 

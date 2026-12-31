@@ -18,3 +18,15 @@ decision_boundary:
   clinical_validation: false
   reviewer_required: true
   statistical_independence_established: false
+feedback_pairs:
+  baseline: stress
+  landmark_seconds: [140, 300]
+  drivers:
+    noMetabolic: debtMl
+    noBrainSignal: brainDeficitMlMin
+    noClearance: wholeUgMl
+  required_checks:
+    - Treat both arms as one synthetic source. A model-generated signal or calculated difference is not an independent observation.
+    - Compare a single declared switch at fixed precision, common start, common external schedule and synchronized samples.
+    - Report whether the baseline driver was present at any sampled time. No observed trigger does not establish that the loop was idle between samples.
+    - Preserve signed output and pressure changes. No isolated causal effect, clinical inference, or calibrated likelihood follows.
